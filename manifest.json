@@ -1,0 +1,30 @@
+{
+  "version": "1.0.5",
+  "files": [
+    {
+      "path": "index.html",
+      "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/index.html",
+      "sha256": "884dec0b09e1eb6067cf2c3d9dd96de6ac999d7294f45b579f3978b472468a69"
+    },
+    {
+      "path": "musique/menu.mp3",
+      "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/musique/menu.mp3",
+      "sha256": "ff31489da78964e2d98de998d3d8f22615d34e6306d08b6940eb2e8a9e79cd19"
+    },
+    {
+      "path": "musique/partie1.mp3",
+      "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/musique/partie1.mp3",
+      "sha256": "493888985b213fe493cedf18431fc8acc21c2129496a65aafb486d48028ad437"
+    },
+    {
+      "path": "musique/partie2.mp3",
+      "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/musique/partie2.mp3",
+      "sha256": "f2f4ae32a4651a98d862e626464432ac06b72982b399c1a9d727f0e0ec3404d0"
+    },
+    {
+      "path": "musique/partie3.mp3",
+      "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/musique/partie3.mp3",
+      "sha256": "2f41e974ef406dc1c08498afca61d44a95efc4dceb6b3a80e3a2fbc9395e0c1c"
+    }
+  ]
+}
