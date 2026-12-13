@@ -1,10 +1,10 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "files": [
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/CapWorks-Company/Fraternity/main/jeu/index.html",
-      "sha256": "884dec0b09e1eb6067cf2c3d9dd96de6ac999d7294f45b579f3978b472468a69"
+      "sha256": "3951ff00004daccd7f8e5316997886bb061e102965a87729e07fcff1ed62ceb4"
     },
     {
       "path": "musique/menu.mp3",
