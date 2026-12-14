@@ -76,6 +76,15 @@
   #stage3d.dead canvas { filter:grayscale(1) brightness(.6); transition:filter .6s; }
   #strangleBar { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); width:220px; height:8px; background:rgba(0,0,0,.6); border:1px solid var(--line); border-radius:6px; display:none; z-index:3; overflow:hidden; }
   #strangleBar div { height:100%; width:0; background:linear-gradient(90deg,#7a0a10,#ff3b3b); }
+  #stage.etrangle::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:2; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(120,0,0,.62) 100%); animation:pulseEtr .9s ease-in-out infinite; }
+  @keyframes pulseEtr { 0%,100% { opacity:.7 } 50% { opacity:1 } }
+  #sac { position:absolute; right:14px; top:14px; width:290px; max-height:calc(100% - 28px); overflow-y:auto; background:rgba(10,11,16,.94); border:1px solid var(--line); border-radius:12px; padding:14px; z-index:30; color:#e9e6e0; display:none; }
+  #sac h3 { margin:0 0 10px; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold, #d8b26a); }
+  .objet { display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:8px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); margin-bottom:8px; }
+  .objet .ico { flex:0 0 38px; height:38px; border-radius:8px; display:grid; place-items:center; background:#1c1f2a; font-size:19px; }
+  .objet b { display:block; font-size:14px; }
+  .objet small { display:block; color:#9a9aa6; font-size:12px; margin-top:3px; line-height:1.35; }
+  .objet .qte { margin-left:auto; font-weight:700; color:#ffd58a; white-space:nowrap; font-size:13px; }
   #lockHint { position:absolute; left:50%; bottom:52px; transform:translateX(-50%); font-size:13px; color:var(--muted); background:rgba(0,0,0,.6); padding:5px 10px; border-radius:6px; z-index:3; pointer-events:none; }
   @media (max-width:860px) { #side { flex:1 1 100%; } }
   #stage3d { touch-action:none; }
@@ -127,36 +136,43 @@
   .publicBox > label { display:block; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
   .pubRow { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
   .pubRow button { width:auto; padding:6px 14px; }
-  .intro { position:fixed; inset:0; z-index:100; background:#000; overflow:hidden; transition:opacity .9s ease; }
-  .intro.out { opacity:0; pointer-events:none; }
-  #introCv { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.4s ease; }
-  .intro.scene #introCv { opacity:1; }
-  .lid { position:absolute; left:0; right:0; height:50%; background:#000; z-index:3; animation:lidOuvre 2s cubic-bezier(.6,0,.2,1) .5s forwards; }
+  .intro { position:fixed; inset:0; z-index:100; background:#000; overflow:hidden; }
+  #introCv { position:absolute; inset:0; width:100%; height:100%; clip-path:circle(0px at 50% 50%); }
+  .vignette { position:absolute; inset:0; z-index:4; pointer-events:none; background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%); }
+  .lid { position:absolute; left:0; right:0; height:50%; background:#000; z-index:3; will-change:transform; }
   .lid.haut { top:0; }
-  .lid.bas { bottom:0; animation-name:lidOuvreBas; }
-  @keyframes lidOuvre { to { transform:translateY(-100%); } }
-  @keyframes lidOuvreBas { to { transform:translateY(100%); } }
-  #oeil { position:absolute; left:50%; top:50%; width:min(46vw,460px); height:auto; transform:translate(-50%,-50%); z-index:2; opacity:0; filter:drop-shadow(0 0 24px rgba(196,22,28,.55)); animation:oeilOuvre 4.2s ease 1.2s forwards; }
-  @keyframes oeilOuvre { 0% { opacity:0; transform:translate(-50%,-50%) scale(.7); } 30% { opacity:1; transform:translate(-50%,-50%) scale(1); } 62% { opacity:1; transform:translate(-50%,-50%) scale(1); } 100% { opacity:0; transform:translate(-50%,-50%) scale(8); } }
-  #introTxt { position:absolute; left:0; right:0; bottom:16%; text-align:center; z-index:4; opacity:0; transition:opacity 1.6s ease; color:#eadfcf; text-shadow:0 2px 18px #000; pointer-events:none; }
-  .intro.titre #introTxt { opacity:1; }
+  .lid.bas { bottom:0; }
+  #oeil { position:absolute; left:50%; top:50%; width:min(46vw,460px); height:auto; z-index:2; opacity:0; transform:translate(-50%,-50%); filter:drop-shadow(0 0 24px rgba(196,22,28,.55)); }
+  #introTxt > div { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; opacity:0; z-index:5; color:#eadfcf; text-shadow:0 2px 18px #000; pointer-events:none; }
   #introTxt .it1 { font-family:Georgia, serif; font-size:clamp(34px,6vw,72px); letter-spacing:8px; color:#f2e6c9; }
-  #introTxt .it2 { font-style:italic; color:#b9ab98; font-size:clamp(14px,2vw,20px); margin-top:12px; }
-  #introPasse { position:absolute; right:20px; bottom:20px; z-index:5; background:rgba(0,0,0,.45); color:#cbbda6; border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:13px; width:auto; }
+  #introTxt .it2 { font-style:italic; color:#b9ab98; font-size:clamp(14px,2vw,20px); }
+  .flash { position:absolute; inset:0; z-index:9; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center, #fff6e0 0%, #f0c890 55%, #8a5a30 100%); }
+  #introPasse { position:absolute; right:20px; bottom:20px; z-index:6; background:rgba(0,0,0,.45); color:#cbbda6; border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:13px; width:auto; }
 </style>
 </head>
 <body>
 <div id="intro" class="intro" hidden>
   <canvas id="introCv"></canvas>
-  <div class="lid haut"></div><div class="lid bas"></div>
+  <div class="vignette" id="introVignette"></div>
+  <div id="introFlash" class="flash"></div>
+  <div class="lid haut" id="lidH"></div><div class="lid bas" id="lidB"></div>
   <svg id="oeil" viewBox="0 0 200 100" aria-hidden="true">
-    <defs><radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#050203"/><stop offset=".35" stop-color="#8f1015"/><stop offset=".75" stop-color="#e0353b"/><stop offset="1" stop-color="#3a0606"/></radialGradient></defs>
-    <path d="M4 50 Q100 -12 196 50 Q100 112 4 50Z" fill="#08040a" stroke="#c9a24a" stroke-width="1.6"/>
-    <circle cx="100" cy="50" r="30" fill="url(#iris)"/>
-    <circle cx="100" cy="50" r="11" fill="#000"/>
-    <circle cx="92" cy="42" r="3.5" fill="#fff" opacity=".7"/>
+    <defs>
+      <radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a0606"/><stop offset=".45" stop-color="#8f1015"/><stop offset=".85" stop-color="#e0353b"/><stop offset="1" stop-color="#4a0a0a"/></radialGradient>
+      <clipPath id="amande"><path d="M4 50 Q100 -12 196 50 Q100 112 4 50Z"/></clipPath>
+    </defs>
+    <path d="M4 50 Q100 -12 196 50 Q100 112 4 50Z" fill="#08040a"/>
+    <g clip-path="url(#amande)"><g id="iriseG">
+      <circle cx="100" cy="50" r="30" fill="url(#iris)"/>
+      <g id="fibres" stroke="#2a0a0c" stroke-width=".5" opacity=".7"></g>
+      <circle id="pupille" cx="100" cy="50" r="11" fill="#000"/>
+      <circle cx="90" cy="41" r="3.5" fill="#fff" opacity=".75"/>
+    </g></g>
+    <path d="M4 50 Q100 -12 196 50 Q100 112 4 50Z" fill="none" stroke="#c9a24a" stroke-width="1.4"/>
   </svg>
-  <div id="introTxt"><div class="it1">FRATERNITY</div><div class="it2">Un meurtre a eu lieu dans la maison. Qui sera le prochain ?</div></div>
+  <div id="introTxt">
+    <div class="it2" id="l1">Le jeu de rôle le plus mystérieux</div>
+  </div>
   <button id="introPasse">Passer ›</button>
 </div>
 <canvas id="bg"></canvas>
@@ -250,6 +266,8 @@
           <div><label for="bulletsSel">Balles au départ</label><select id="bulletsSel"><option value="0">Aucune</option><option value="1">1</option><option value="2">2</option></select></div>
           <div><label for="signalSel">Durée du signal</label><select id="signalSel"><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option></select></div>
         </div>
+        <label for="modeSel">Mode de jeu</label>
+        <select id="modeSel"><option value="classique">Classique : enquête et tueurs</option><option value="cachecache">Cache-cache : pas de pistolet, les Innocents tiennent 4 min</option><option value="dernier">Dernier debout : tout le monde se bat</option></select>
         <label for="keysSel">Clés des cabines</label>
         <select id="keysSel"><option value="on">Oui : chacun a la clé de sa cabine</option><option value="off">Non : toutes les portes sont ouvertes</option></select>
         <p id="hostNote" class="muted"></p>
@@ -271,13 +289,32 @@
     <span class="pill muted" id="mapLbl"></span>
     <span class="pill muted" id="codeLbl"></span>
     <span class="spacer"></span>
+    <button id="sacBtn" class="secondary small">Sac (I)</button>
+    <button id="touchesBtn" class="secondary small">Touches</button>
+    <button id="classementBtn" class="secondary small">Classement</button>
     <button id="toggleSound" class="secondary small">Son : activé</button>
     <button id="quitGame" class="secondary small">Quitter</button>
+  </div>
+  <div id="touchesModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:center;justify-content:center;">
+    <div style="background:#1a1412;border:1px solid #5a3b22;border-radius:12px;padding:22px;min-width:340px;">
+      <h3 style="margin:0 0 12px">Touches</h3>
+      <div id="touchesList"></div>
+      <p class="muted">Clique sur une touche puis appuie sur la nouvelle. Échap annule.</p>
+      <button id="touchesFermer" class="secondary small">Fermer</button>
+    </div>
+  </div>
+  <div id="classementModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:center;justify-content:center;">
+    <div style="background:#1a1412;border:1px solid #5a3b22;border-radius:12px;padding:22px;min-width:340px;max-height:80vh;overflow:auto;">
+      <h3 style="margin:0 0 12px">Classement</h3>
+      <div id="classementList">Chargement…</div>
+      <button id="classementFermer" class="secondary small" style="margin-top:10px">Fermer</button>
+    </div>
   </div>
   <div id="main">
     <div id="stage">
       <div id="stage3d"></div>
       <div id="strangleBar"><div></div></div>
+      <div id="sac"></div>
       <div id="lockHint">Clique dans la scène pour regarder autour de toi (Échap pour sortir)</div>
       <div id="flash"></div>
       <div id="banner"></div>
@@ -529,6 +566,11 @@ const sfx = {
   victory() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 1.2, 'triangle', 0.18, i * 0.12)); },
   defeat() { [330, 277, 220, 165].forEach((f, i) => tone(f, 1.4, 'sawtooth', 0.12, i * 0.35, f * 0.8)); },
   death() { tone(140, 0.7, 'sine', 0.4, 0, 45); noiseHit(0.6, 0.25, 'highpass', 900); },
+  knife(vol = 1) { noiseHit(0.16, 0.28 * vol, 'highpass', 2400); tone(520, 0.14, 'triangle', 0.06 * vol, 0.02, 260); },
+  give(vol = 1) { tone(1320, 0.08, 'sine', 0.07 * vol, 0); tone(1760, 0.1, 'sine', 0.05 * vol, 0.07); },
+  pickup(vol = 1) { tone(660, 0.07, 'triangle', 0.09 * vol, 0); tone(990, 0.1, 'triangle', 0.08 * vol, 0.06); tone(1320, 0.14, 'sine', 0.06 * vol, 0.12); },
+  vest(vol = 1) { noiseHit(0.2, 0.5 * vol, 'lowpass', 900); tone(240, 0.18, 'triangle', 0.1 * vol, 0, 120); },
+  heartbeat(vol = 1) { tone(70, 0.12, 'sine', 0.22 * vol, 0, 45); tone(60, 0.14, 'sine', 0.16 * vol, 0.17, 40); },
 };
 
 function setSound(on) {
@@ -714,6 +756,7 @@ function applyState(d) {
   for (const c of d.chat || []) { if (c.id && c.id <= chatSince) continue; addChat(c.from, c.text); }
   chatSince = d.chatSince ?? chatSince;
   mapInfo = d.map || mapInfo;
+  partieDebut = d.startedAt || partieDebut;
   M.w = mapInfo.w; M.h = mapInfo.h;
   $('mapLbl').textContent = mapInfo.name || '';
 
@@ -750,17 +793,18 @@ function applyState(d) {
   buildMap(mapInfo);
   syncActors();
   syncBodies();
+  syncItems(d.items);
   updateHud();
   for (const e of d.events || []) {
     const dist = Math.hypot(e.at.x - myPos.x, e.at.y - myPos.y);
     const radius = e.kind === 'pistol' ? 60 : 12;
     const vol = Math.max(0.15, 1 - dist / radius);
-    if (e.kind === 'pistol') { sfx.pistol(vol); shake(); }
+    if (e.kind === 'pistol') { sfx.pistol(vol); shake(); dernierTir = { x: e.at.x, y: e.at.y, t: performance.now() }; }
     if (e.kind === 'strangle') sfx.strangle(vol);
     noises.push({ at: e.at, kind: e.kind, t: performance.now() });
   }
   since = d.eventSince ?? since;
-  if (over) showOver(over.winner);
+  if (over) showOver(over);
 }
 
 // Panneau de l'hôte : l'hôte règle tout, les autres voient seulement.
@@ -784,8 +828,9 @@ function renderLobby(d) {
   $('bulletsSel').value = String(d.settings.startBullets);
   $('signalSel').value = String(d.settings.signalSeconds);
   $('keysSel').value = d.settings.keysOn ? 'on' : 'off';
+  $('modeSel').value = d.settings.mode || 'classique';
   $('publicOn').checked = !!d.settings.public;
-  for (const id of ['mapSel', 'killers', 'detectives', 'cooldown', 'bulletsSel', 'signalSel', 'keysSel', 'publicOn']) $(id).disabled = !host;
+  for (const id of ['mapSel', 'killers', 'detectives', 'cooldown', 'bulletsSel', 'signalSel', 'keysSel', 'publicOn', 'modeSel']) $(id).disabled = !host;
   const cap = (d.maps.find(m => m.id === d.settings.map) || {}).capacity;
   if (cap) $('hostNote').textContent += ' Cette carte accepte jusqu\'à ' + cap + ' joueurs.';
   else if (d.settings.map === 'random') $('hostNote').textContent += ' Carte mystère : le plan est révélé au lancement.';
@@ -809,9 +854,10 @@ const sendSettings = () => {
     startBullets: +$('bulletsSel').value, signalSeconds: +$('signalSel').value,
     keysOn: $('keysSel').value === 'on',
     public: $('publicOn').checked,
+    mode: $('modeSel').value,
   }).catch(e => $('lobbyErr').textContent = e.message);
 };
-for (const id of ['killers', 'detectives', 'mapSel', 'cooldown', 'bulletsSel', 'signalSel', 'keysSel', 'publicOn']) $(id).onchange = sendSettings;
+for (const id of ['killers', 'detectives', 'mapSel', 'cooldown', 'bulletsSel', 'signalSel', 'keysSel', 'publicOn', 'modeSel']) $(id).onchange = sendSettings;
 $('startBtn').onclick = () => api('start', { code: roomCode }).catch(e => $('lobbyErr').textContent = e.message);
 $('leaveBtn').onclick = () => leaveRoom();
 $('quitGame').onclick = () => leaveRoom();
@@ -822,8 +868,44 @@ async function leaveRoom() {
 }
 
 // ═════════ HUD, EFFETS ═════════
+// Sac : n'affiche que ce que le joueur possède vraiment (données du serveur)
+function updateSac() {
+  const el = $('sac');
+  if (!el || el.style.display === 'none' || !me) return;
+  const objets = [
+    { ico: '🔫', nom: 'Pistolet', qte: (me.bullets ?? 0) + ' balle' + ((me.bullets ?? 0) > 1 ? 's' : ''), desc: 'Bruyant de loin, peut rater. Espace ou clic pour tirer.' },
+    { ico: '🔪', nom: 'Couteau', qte: (me.knifeLeft ?? 0) + ' usage' + ((me.knifeLeft ?? 0) > 1 ? 's' : ''), desc: 'Silencieux, à usage unique. K pour frapper.' },
+    { ico: '🗝️', nom: 'Clé de cabine', qte: me.cabin ? 'Cabine ' + me.cabin : 'Aucune', desc: 'Ouvre ta cabine seulement. Elle reste fermée pour les autres.' },
+    { ico: '🧥', nom: 'Tenue', qte: SKIN_NOMS[me.skin] || me.skin || '—', desc: 'Ta tenue dans la partie. Change-la dans la garde-robe.' },
+    ...(me.vest > 0 ? [{ ico: '🦺', nom: 'Gilet pare-balles', qte: me.vest + ' tir' + (me.vest > 1 ? 's' : '') + ' absorbé' + (me.vest > 1 ? 's' : ''), desc: 'Absorbe un tir sans mourir, puis disparaît.' }] : []),
+    { ico: '🎭', nom: 'Rôle', qte: me.mode === 'dernier' ? 'Combattant' : (ROLE_NAMES[me.role] || '?'), desc: me.mode === 'dernier' ? 'Pas de Tueur dans ce mode : tire et survis.' : me.role === 'killer' ? 'Tu tues à l\'étranglement (E ou clic) : il faut rester à portée 10 s.' : 'Trouve les Tueurs avant qu\'ils ne te trouvent.' },
+  ];
+  el.innerHTML = '<h3>Sac</h3>' + objets.map(o =>
+    '<div class="objet"><div class="ico">' + o.ico + '</div><div><b>' + escapeHtml(o.nom) + '</b><small>' + escapeHtml(o.desc) + '</small></div><span class="qte">' + escapeHtml(o.qte) + '</span></div>'
+  ).join('');
+}
+function toggleSac() {
+  const el = $('sac');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  updateSac();
+}
+$('sacBtn').onclick = toggleSac;
+
+let dernierGilet = null, lastBattement = 0, dernierVivant = null;
+function flashEcran(couleur) {
+  const f = document.createElement('div');
+  f.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:50;background:' + couleur + ';transition:opacity .6s ease-out;';
+  document.body.appendChild(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.opacity = '0'; }));
+  setTimeout(() => f.remove(), 700);
+}
 function updateHud() {
   if (!me) return;
+  if (dernierGilet !== null && me.vest < dernierGilet) { sfx.vest(); banner('Ton gilet a absorbé un tir !'); }
+  if (dernierVivant === true && me.alive === false) flashEcran('rgba(90,0,0,.55)');
+  dernierVivant = me.alive;
+  dernierGilet = me.vest ?? 0;
+  updateSac();
   $('roleLbl').textContent = 'Rôle : ' + (ROLE_NAMES[me.role] || '?');
   $('bulletLbl').textContent = 'Balles : ' + (me.bullets ?? 0);
   $('knifeLbl').textContent = 'Couteau : ' + (me.knifeLeft ?? 0);
@@ -832,13 +914,19 @@ function updateHud() {
   s.className = 'pill ' + (me.alive ? 'alive' : 'dead');
 }
 
-function showOver(winner) {
+function showOver(over) {
   const el = $('over');
+  const winner = over.winner;
   const killersWon = winner === 'killers';
+  const dernier = winner === 'dernier';
+  const temps = over.reason === 'temps';
+  const titre = dernier ? 'Dernier debout' : killersWon ? 'Les Tueurs l\'emportent' : temps ? 'Les survivants tiennent bon' : 'La vérité éclate';
+  const sous = dernier ? (over.id === meName() ? 'Tu es le dernier debout !' : over.id + ' reste debout.')
+    : killersWon ? 'Il n\'en restait plus qu\'un.' : temps ? 'Le temps est écoulé : les Tueurs n\'ont pas tout gagné.' : 'Tous les Tueurs ont été démasqués.';
   const host = lobbyInfo && lobbyInfo.host === meName();
-  el.innerHTML = '<div class="big" style="color:' + (killersWon ? 'var(--blood-hot)' : 'var(--ice)') + '">'
-    + (killersWon ? 'Les Tueurs l\'emportent' : 'La vérité éclate') + '</div>'
-    + '<div class="sub">' + (killersWon ? 'Il n\'en restait plus qu\'un.' : 'Tous les Tueurs ont été démasqués.') + '</div>'
+  const couleur = killersWon ? 'var(--blood-hot)' : 'var(--ice)';
+  el.innerHTML = '<div class="big" style="color:' + couleur + '">' + titre + '</div>'
+    + '<div class="sub">' + escapeHtml(sous) + '</div>'
     + '<div class="btns" style="margin-top:22px">'
     + (host ? '<button id="againBtn">Relancer la partie</button>' : '<span class="muted">En attente de l\'hôte…</span>')
     + '<button id="exitBtn" class="secondary">Quitter</button></div>';
@@ -1122,6 +1210,18 @@ function fallbackFigure(seed, look) {
     root.add(shoulder);
     rig[side < 0 ? 'armL' : 'armR'] = shoulder;
     rig[side < 0 ? 'elbowL' : 'elbowR'] = elbow;
+    if (side > 0) {
+      // accessoires tenus dans la main droite (pistolet, couteau), cachés hors animation
+      const gunG = new THREE.Group(), knifeG = new THREE.Group();
+      const gunMetal = std(0x2a2d33, 0.4, 0.6), gunWood = std(0x5a3b22, 0.7), steel = std(0xc9ccd2, 0.2, 0.9);
+      gunG.add(part(new THREE.BoxGeometry(0.03, 0.07, 0.045), gunWood, 0, -0.31, 0.01));   // poignée
+      gunG.add(part(new THREE.BoxGeometry(0.032, 0.14, 0.04), gunMetal, 0, -0.39, 0));       // culasse + canon
+      knifeG.add(part(new THREE.BoxGeometry(0.025, 0.07, 0.02), gunWood, 0, -0.27, 0));      // manche
+      knifeG.add(part(new THREE.BoxGeometry(0.008, 0.16, 0.03), steel, 0, -0.385, 0));       // lame
+      gunG.visible = false; knifeG.visible = false;
+      elbow.add(gunG); elbow.add(knifeG);
+      rig.props = { gun: gunG, knife: knifeG };
+    }
 
     const hip = new THREE.Group(); hip.position.set(side * 0.1, 0.92, 0);
     hip.add(limb(0.085, 0.44, pants));
@@ -1163,10 +1263,89 @@ function makeAvatar(name, seed, skinId) {
 
 const SKIN_NOMS = { classique: 'Classique', blouson: 'Blouson', manteau: 'Manteau long', chapeau: 'Chapeau feutre', echarpe: 'Écharpe rouge', lunettes: 'Lunettes rondes', chemise: 'Chemise blanche', impermeable: 'Imperméable', enqueteur: 'Enquêteur', gilet: 'Gilet jaune', costume: 'Costume sombre', masque: 'Masque noir', cagoule: 'Cagoule', gants: 'Gants de cuir', medecin: 'Médecin', veteran: 'Vétéran', marin: 'Marin', cobaye: 'Cobaye', fantome: 'Fantôme', dore: 'Doré', detective: 'Détective', gentleman: 'Gentleman' };
 // Animations fluides : chaque pose se rapproche doucement de sa cible (pas de saut brusque).
-const ANIMS = { repos: 'Repos', marche: 'Marche', etrangle: 'Étranglement', tir: 'Tir', couteau: 'Couteau', mort: 'Mort' };
+const ANIMS = { repos: 'Repos', marche: 'Marche', etrangle: 'Étranglement', etrangle2: 'Étranglement (dans le dos)', cou: 'Se tenir le cou', cou2: 'Prise dans le dos', tir: 'Tir', couteau: 'Couteau', mort: 'Mort' };
+// Deux segments d'un bras (épaule → coude 0,30 m → main 0,27 m), dans le plan avant-haut du personnage.
+// Rend les angles de l'épaule (arm) et du coude (elbow) pour poser la main à (dy, df) relativement à l'épaule.
+// Convention : un bras pointe vers le bas quand l'angle vaut 0 ; positif = vers l'avant.
+function armIK(dy, df, L1 = 0.3, L2 = 0.27) {
+  const D = Math.min(L1 + L2 - 0.005, Math.max(0.05, Math.hypot(dy, df)));
+  const base = Math.atan2(df, -dy);
+  const A = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))));
+  // deux solutions possibles : on garde celle où le coude est le plus bas
+  const elbowY = th => -Math.cos(th) * L1;
+  const th = elbowY(base - A) < elbowY(base + A) ? base - A : base + A;
+  const ex = Math.sin(th) * L1, ey = -Math.cos(th) * L1;
+  const psi = Math.atan2(df - ex, -(dy - ey));
+  return { arm: -th, elbow: -(psi - th) };
+}
+// Physique du corps mort. Le tronc est un pendule inversé qui pivote sur les pieds : il tombe sous
+// la gravité réelle. Les bras et les jambes sont des pendules passifs qui pendent sous leur propre poids.
+// Un tir donne une impulsion de recul (root.userData.w0 et v0x/v0z) ; le sol arrête le corps et le fait rebondir peu.
+const G = 9.81, HAUTEUR_CM = 0.95;
+function initPhysique(root) {
+  // chute naturelle : pas de direction ni de côté imposés, la gravité décide seule
+  return { th: 0.04, w: root.userData.w0 ?? 0.2, sx: 0, sz: 0, vx: root.userData.v0x ?? 0, vz: root.userData.v0z ?? 0,
+           ro: 0, wr: 0,                           // ro : roulis latéral (nul : chute droite)
+           aL: 0, wL: 0, aR: 0, wR: 0, lL: 0, vL: 0, lR: 0, vR: 0, fini: false };
+}
+// Contrainte de sol pour un membre : son bout ne passe jamais sous le sol.
+// La hanche est à HANCHE_M au-dessus du sol quand le corps est debout, et descend quand il se couche.
+const HANCHE_M = 0.9;
+function contraindreMembre(ph, cle, vcle, longueur, hy) {
+  const phi = ph[cle] + ph.th;                    // angle absolu du membre (0 = pendant vers le bas)
+  const cosMax = hy / longueur;
+  if (Math.cos(phi) > cosMax) {
+    const signe = Math.sin(phi) >= 0 ? 1 : -1;
+    ph[cle] = signe * Math.acos(Math.max(-1, Math.min(1, cosMax))) - ph.th;
+    ph[vcle] = 0;                                  // le membre ne traverse pas le sol : on coupe sa vitesse
+  }
+}
+function pasPhysique(ph, h) {
+  // le corps reste simulé tant qu'il existe (pas de gel) : il réagit à tout instant
+  ph.w += (G / HAUTEUR_CM) * Math.sin(ph.th) * h;
+  ph.th += ph.w * h;
+  ph.sx += ph.vx * h; ph.sz += ph.vz * h;
+  const frottement = Math.exp(-3.5 * h); ph.vx *= frottement; ph.vz *= frottement;
+  // roulis latéral : petite inclinaison qui s'accentue sous la gravité, bornée à 0,6 rad
+  ph.wr += (G / HAUTEUR_CM) * Math.sin(ph.ro) * h;
+  ph.ro += ph.wr * h;
+  ph.ro = Math.max(-0.6, Math.min(0.6, ph.ro));
+  if (ph.th >= Math.PI / 2) {                      // le corps touche le sol
+    ph.th = Math.PI / 2;
+    ph.w = -0.2 * Math.abs(ph.w);                   // petit rebond
+    if (Math.abs(ph.w) < 0.05) ph.w = 0;            // il repose sur le sol
+    ph.wr *= Math.exp(-6 * h);                      // au sol, le roulis s'arrête
+  }
+  if (ph.th < 0) ph.th = 0;
+  // bras et jambes : pendules amortis, dans le repère du tronc
+  // membres lourds : pesanteur plus forte et amortissement élevé (ils ne s'emballent plus)
+  const amort = 10.0, LIM = 1.0;
+  ph.wL += (-(G / 0.3) * Math.sin(ph.aL + ph.th) - amort * ph.wL) * h; ph.aL += ph.wL * h;
+  ph.wR += (-(G / 0.3) * Math.sin(ph.aR + ph.th) - amort * ph.wR) * h; ph.aR += ph.wR * h;
+  ph.vL += (-(G / 0.45) * Math.sin(ph.lL + ph.th) - amort * ph.vL) * h; ph.lL += ph.vL * h;
+  ph.vR += (-(G / 0.45) * Math.sin(ph.lR + ph.th) - amort * ph.vR) * h; ph.lR += ph.vR * h;
+  ph.aL = Math.max(-LIM, Math.min(LIM, ph.aL)); ph.aR = Math.max(-LIM, Math.min(LIM, ph.aR));
+  ph.lL = Math.max(-LIM, Math.min(LIM, ph.lL)); ph.lR = Math.max(-LIM, Math.min(LIM, ph.lR));
+  // sol : hanche basse quand le corps est couché, donc bras et jambes restent au-dessus du sol
+  const hy = HANCHE_M * Math.max(0, Math.cos(ph.th)) * Math.cos(ph.ro);
+  contraindreMembre(ph, 'aL', 'wL', 0.57, hy); contraindreMembre(ph, 'aR', 'wR', 0.57, hy);
+  contraindreMembre(ph, 'lL', 'vL', 0.85, hy); contraindreMembre(ph, 'lR', 'vR', 0.85, hy);
+}
+function physiqueCorps(root, dt) {
+  if (!root.userData.phys) root.userData.phys = initPhysique(root);
+  const ph = root.userData.phys;
+  const total = Math.min(dt || 0, 1 / 20), n = Math.max(1, Math.ceil(total * 120));
+  for (let k = 0; k < n; k++) pasPhysique(ph, total / n);
+  return ph;
+}
+// Corps déjà couché (cadavre au sol) : on fait tomber la simulation d'avance, sans animation visible
+function simulerChute(root, secondes) {
+  root.userData.phys = initPhysique(root);
+  for (let k = 0; k < secondes * 120; k++) pasPhysique(root.userData.phys, 1 / 120);
+}
 function poseAvatar(root, anim, t, dt = 1 / 60) {
   const p = root.userData.pose, rig = root.userData.rig; if (!p) return;
-  const keys = ['lean', 'bob', 'fall', 'legL', 'legR', 'armL', 'armR', 'elbowL', 'elbowR'];
+  const keys = ['lean', 'bob', 'fall', 'legL', 'legR', 'armL', 'armR', 'elbowL', 'elbowR', 'splayL', 'splayR'];
   const cur = root.userData.cur || (root.userData.cur = Object.fromEntries(keys.map(k => [k, 0])));
   const k = Math.sin(t * 7), sh = Math.sin(t * 31);
   const T = Object.fromEntries(keys.map(k => [k, 0]));
@@ -1175,28 +1354,59 @@ function poseAvatar(root, anim, t, dt = 1 / 60) {
       T.legL = 0.5 * k; T.legR = -0.5 * k; T.armL = -0.4 * k; T.armR = 0.4 * k;
       T.elbowL = -0.25 - 0.1 * Math.max(0, k); T.elbowR = -0.25 - 0.1 * Math.max(0, -k);
       T.bob = 0.03 * Math.abs(k); T.lean = 0.04; break;
-    case 'etrangle': // mains au cou : bras avant, avant-bras remonté
-      T.armL = -1.3 + 0.03 * sh; T.armR = -1.3 - 0.03 * sh; T.elbowL = -1.1; T.elbowR = -1.1;
-      T.lean = 0.08; T.bob = 0.008 * sh; break;
+    case 'etrangle': {   // tueur de face : les mains rejoignent le cou de la victime (distance réelle, voir reach)
+      const reach = root.userData.reach ?? 0.5;
+      const dy = 1.45 - 1.38 + 0.015 * sh, df = reach + 0.02 * sh;
+      const ikL = armIK(dy, df), ikR = armIK(dy, df);
+      T.armL = ikL.arm; T.elbowL = ikL.elbow; T.armR = ikR.arm; T.elbowR = ikR.elbow;
+      T.splayL = 0.22; T.splayR = -0.22;
+      T.lean = 0.12; T.bob = 0.008 * sh; break;
+    }
+    case 'etrangle2': {  // tueur derrière : bras droit en travers du cou, main gauche qui maintient l'avant-bras
+      const dy = 0.1 + 0.01 * sh, df = 0.27 + 0.01 * sh;
+      const ikR = armIK(dy, df), ikL = armIK(0.06, 0.2);
+      T.armR = ikR.arm; T.elbowR = ikR.elbow; T.splayR = -0.7;
+      T.armL = ikL.arm; T.elbowL = ikL.elbow; T.splayL = 0.25;
+      T.lean = -0.14 + 0.01 * sh; T.bob = 0.006 * sh; T.legL = 0.15; T.legR = -0.15; break;
+    }
+    case 'etouffe': case 'cou': {        // victime : les deux mains agrippent sa propre gorge, tête renversée
+      const dy = 0.08 + 0.01 * sh, df = 0.1 + 0.01 * k;
+      const ikL = armIK(dy, df), ikR = armIK(dy, df);
+      T.armL = ikL.arm; T.elbowL = ikL.elbow; T.armR = ikR.arm; T.elbowR = ikR.elbow;
+      T.splayL = 0.5; T.splayR = -0.5; T.lean = -0.18 + 0.02 * sh; T.legL = 0.12 * k; T.legR = -0.12 * k; break;
+    }
+    case 'cou2': {       // victime de la prise dans le dos : bras levés qui agrippent l'avant-bras
+      T.armL = -1.8 + 0.06 * sh; T.armR = -1.7 - 0.06 * sh; T.elbowL = -1.0 + 0.1 * k; T.elbowR = -1.0 - 0.1 * k;
+      T.splayL = 0.2; T.splayR = -0.2; T.lean = -0.2 + 0.02 * sh; T.legL = 0.15 * k; T.legR = -0.15 * k; break;
+    }
     case 'tir': {    // bras tendus, recul léger
       const c = (t * 2.2) % 1, r = Math.sin(Math.min(1, c * 4) * Math.PI);
       T.armR = -1.5 + 0.05 * r; T.elbowR = -0.1 * r; T.armL = -1.4; T.elbowL = -0.4; T.lean = -0.04 * r; break; }
     case 'couteau': {  // coup de couteau vers l'avant
       const c = (t * 1.5) % 1, th = Math.sin(Math.min(1, c * 2.5) * Math.PI);
       T.armR = -1.0 - 0.4 * th; T.elbowR = -0.6 - 0.3 * th; T.lean = 0.1 * th; T.bob = 0.02 * th; break; }
-    case 'mort':
-      T.fall = 1; T.armL = 0.3; T.armR = 0.3; T.elbowL = 0.2; T.elbowR = 0.2; T.legL = 0.2; T.legR = -0.2; break;
+    case 'mort': {       // corps mort : simulation physique (gravité 9,81 m/s², pas de courbe écrite à la main)
+      const ph = physiqueCorps(root, dt);
+      T.fall = ph.th / (Math.PI / 2); T.lean = 0; T.bob = 0;
+      T.armL = ph.aL; T.armR = ph.aR; T.legL = ph.lL; T.legR = ph.lR;
+      T.elbowL = 0; T.elbowR = 0;
+      break;
+    }
     default:         // repos : respiration douce
       T.bob = 0.01 * Math.sin(t * 2);
   }
-  const rate = Math.min(1, dt * 9);
+  // la chute suit la gravité : pas de lissage, sinon elle traîne ; les autres poses restent douces
+  const rate = anim === 'mort' ? 1 : Math.min(1, dt * 9);
   for (const key of keys) cur[key] += (T[key] - cur[key]) * rate;
   p.position.set(0, cur.bob + cur.fall * 0.12, 0);
   p.rotation.set(cur.lean - cur.fall * Math.PI / 2, 0, 0);
+  if (anim === 'mort' && root.userData.phys) p.rotation.z = root.userData.phys.ro;   // roulis du corps mort
   if (rig) {
     rig.legL.rotation.x = cur.legL; rig.legR.rotation.x = cur.legR;
     rig.armL.rotation.x = -cur.armL; rig.armR.rotation.x = -cur.armR;
     rig.elbowL.rotation.x = -cur.elbowL; rig.elbowR.rotation.x = -cur.elbowR;
+    rig.armL.rotation.z = cur.splayL; rig.armR.rotation.z = cur.splayR;
+    if (rig.props) { rig.props.gun.visible = anim === 'tir'; rig.props.knife.visible = anim === 'couteau'; }
   }
 }
 
@@ -1228,6 +1438,12 @@ function makeDecor(d) {
       const t = TEX.carpet.clone(); t.repeat.set(a / 1.2, b / 1.2); t.needsUpdate = true;
       const p = new THREE.Mesh(new THREE.PlaneGeometry(a, b), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }));
       p.rotation.x = -Math.PI / 2; p.position.y = 0.012; p.receiveShadow = true; g.add(p);
+      break;
+    }
+    case 'floortile': {   // carrelage : cuisine et salle de bain
+      const t = tileTex().clone(); t.repeat.set(a / 1.6, b / 1.6); t.needsUpdate = true;
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(a, b), new THREE.MeshStandardMaterial({ map: t, roughness: 0.35 }));
+      p.rotation.x = -Math.PI / 2; p.position.y = 0.011; p.receiveShadow = true; g.add(p);
       break;
     }
     case 'table': {
@@ -1341,19 +1557,26 @@ const THEMES = {
 };
 const DECOR = {
   manoir: [
-    ['rug', 7.5, 15, 0, 5, 3],
-    ['table', 7, 8, 0, 3.2], ['candle', 7, 8],
-    ['chair', 5.6, 6.6, 0], ['chair', 7, 6.6, 0], ['chair', 8.4, 6.6, 0],
-    ['chair', 5.6, 9.4, Math.PI], ['chair', 7, 9.4, Math.PI], ['chair', 8.4, 9.4, Math.PI],
-    ['shelf', 1.3, 4, 0, 3], ['shelf', 1.3, 14, 0, 3],
-    ['paint', 4, 1.02, 0, 1.0, 0.7], ['paint', 10, 1.02, 0, 1.0, 0.7],
-    ['bed', 20.5, 4, Math.PI / 2, 2.0],
-    ['table', 32, 4, 0, 2.6], ['candle', 32, 4], ['chair', 31, 5.8, 0], ['chair', 33, 5.8, 0],
-    ['chandelier', 32, 11],
-    ['fire', 32, 38.7, Math.PI, 2.2],
-    ['rug', 32, 31, 0, 4, 3],
-    ['shelf', 1.3, 30, 0, 4.5], ['shelf', 1.3, 36, 0, 2.2],
-    ['chandelier', 8, 30],
+    // hall : lustres, bougie sur la grande table, portraits
+    ['chandelier', 30, 8], ['chandelier', 30, 21], ['chandelier', 30, 34],
+    ['candle', 30, 20.7], ['paint', 30, 1.02, 0, 1.6, 1.0],
+    // aile ouest
+    ['paint', 8, 1.02, 0, 1.0, 0.7],                                 // O0 chambre
+    ['rug', 10, 10.1, 0, 4.5, 3.5], ['candle', 10.2, 10.1],          // O1 bibliothèque
+    ['candle', 11.2, 16.8],                                          // O2 cuisine
+    ['floortile', 10, 16.5, 0, 20, 7],                              // O2 cuisine : carrelage
+    ['floortile', 10, 31, 0, 20, 8],                                // O4 salle de bain : carrelage
+    ['rug', 9.5, 24.6, 0, 5.5, 3.2], ['candle', 9.7, 23.1],          // O3 salon
+    ['paint', 8, 42.0, Math.PI, 1.2, 0.8],                           // O5 bureau (mur sud)
+    // aile est
+    ['rug', 52.5, 5.5, 0, 6, 4],                                     // E0 chambre maîtresse
+    ['paint', 57, 1.02, 0, 1.2, 0.8],
+    ['rug', 49.5, 11.5, 0, 7, 4.5],                                  // E1 musique
+    ['rug', 50, 16.7, 0, 6.5, 2.8],                                  // E2 serre
+    ['rug', 53.5, 22.5, 0, 6, 4],                                    // E3 chambre d'amis
+    ['rug', 50, 30.7, 0, 10, 6], ['candle', 49, 30.7], ['candle', 51.5, 30.7],   // E4 salle à manger
+    ['rug', 51.5, 38.2, 0, 2.5, 7.5], ['candle', 54.2, 38.6],        // E5 chapelle
+    ['paint', 47, 42.0, Math.PI, 1.6, 1.0],
   ],
   paquebot: [
     ...[6.5, 18.5, 30.5, 42.5, 54.5].flatMap(x => [['bed', x, 3.4, Math.PI / 2, 2.0], ['bed', x, 16.6, Math.PI / 2, 2.0]]),
@@ -1366,9 +1589,176 @@ const DECOR = {
   ],
 };
 
+
+// Meubles typés du manoir (centrés sur leur emprise au sol : largeur w en x, profondeur d en z)
+let TILE_TEX = null;
+function tileTex() {
+  if (TILE_TEX) return TILE_TEX;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#6e6759'; x.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    x.fillStyle = (i + j) % 2 ? '#5f5749' : '#7b7463'; x.fillRect(i * 64 + 2, j * 64 + 2, 60, 60);
+  }
+  x.strokeStyle = '#3f3a31'; x.lineWidth = 4; x.strokeRect(0, 0, 128, 128);
+  TILE_TEX = new THREE.CanvasTexture(c); TILE_TEX.wrapS = TILE_TEX.wrapT = THREE.RepeatWrapping; TILE_TEX.anisotropy = 4; TILE_TEX.encoding = THREE.sRGBEncoding;
+    return TILE_TEX;
+}
+function furnitureMesh(type, w, d) {
+  const g = new THREE.Group();
+  const wood = std(0x5a3a22, 0.6), dark = std(0x2a1a10, 0.5), white = std(0xcfc7b6, 0.85);
+  const linen = std(0x7a2c36, 0.95), steel = std(0x9aa0a6, 0.35, 0.7), fabric = std(0x3d3a48, 0.95);
+  const stone = std(0x6b6660, 0.9), marble = std(0xd9d4c9, 0.5), water = std(0x7fb0c0, 0.15, 0.1);
+  const black = std(0x141414, 0.4), green = std(0x2f6a3a, 0.9), terra = std(0x8a4a2c, 0.9);
+  const b = (sx, sy, sz, m, x, y, z) => addBox(g, sx, sy, sz, m, x, y, z);
+  switch (type) {
+    case 'lit': {
+      b(w, 0.3, d, wood, 0, 0.15, 0);
+      b(w - 0.08, 0.18, d - 0.1, white, 0, 0.39, 0);
+      b(w - 0.08, 0.04, d * 0.62, linen, 0, 0.5, d * 0.14);
+      b(w, 0.95, 0.08, wood, 0, 0.47, -d / 2 + 0.04);
+      for (const sx of [-1, 1]) b(w * 0.3, 0.1, d * 0.2, white, sx * w * 0.22, 0.55, -d / 2 + 0.25);
+      break;
+    }
+    case 'chevet': b(w, 0.6, d, wood, 0, 0.3, 0); b(w - 0.05, 0.02, 0.02, dark, 0, 0.42, d / 2 + 0.01); break;
+    case 'armoire': {
+      b(w, 2.1, d, wood, 0, 1.05, 0);
+      b(w + 0.06, 0.08, d + 0.06, dark, 0, 2.14, 0);
+      for (const sx of [-1, 1]) b(0.03, 0.9, 0.03, dark, sx * w * 0.24, 1.0, d / 2 + 0.02);
+      break;
+    }
+    case 'commode': {
+      b(w, 0.9, d, wood, 0, 0.45, 0);
+      for (const y of [0.22, 0.5, 0.78]) b(w - 0.1, 0.02, 0.02, dark, 0, y, d / 2 + 0.01);
+      break;
+    }
+    case 'bureau': {
+      b(w, 0.06, d, wood, 0, 0.76, 0);
+      b(w * 0.85, 0.22, d * 0.7, wood, 0, 0.62, 0);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b(0.06, 0.74, 0.06, dark, sx * (w / 2 - 0.1), 0.37, sz * (d / 2 - 0.1));
+      break;
+    }
+    case 'etagere': {
+      b(w, 2.2, 0.1, wood, 0, 1.1, -d / 2 + 0.05);
+      b(0.04, 2.2, d, wood, -w / 2 + 0.02, 1.1, 0);
+      b(0.04, 2.2, d, wood, w / 2 - 0.02, 1.1, 0);
+      for (const y of [0.04, 0.6, 1.2, 1.8, 2.16]) b(w, 0.04, d, wood, 0, y, 0);
+      for (const y of [0.3, 0.9, 1.5]) {
+        for (let xx = -w / 2 + 0.12; xx < w / 2 - 0.15; xx += 0.1) {
+          const bh = rnd(0.22, 0.34);
+          b(0.07, bh, d * 0.6, BOOKS[Math.floor(Math.random() * BOOKS.length)], xx, y + bh / 2, 0.05);
+        }
+      }
+      break;
+    }
+    case 'table': {
+      b(w, 0.05, d, wood, 0, 0.76, 0);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b(0.07, 0.74, 0.07, dark, sx * (w / 2 - 0.1), 0.37, sz * (d / 2 - 0.1));
+      break;
+    }
+    case 'comptoir': b(w, 0.9, d, wood, 0, 0.45, 0); b(w + 0.04, 0.05, d + 0.05, marble, 0, 0.92, 0); break;
+    case 'frigo': {
+      b(w, 1.9, d, white, 0, 0.95, 0);
+      b(0.03, 0.8, 0.04, steel, w / 2 - 0.08, 1.2, d / 2 + 0.02);
+      break;
+    }
+    case 'cheminee': {
+      b(w, 1.1, d, stone, 0, 0.55, 0);
+      b(w * 0.62, 0.55, 0.08, std(0x0a0605), 0, 0.35, d / 2 + 0.02);
+      b(w + 0.2, 0.08, d + 0.12, marble, 0, 1.13, 0);
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff8a3a }));
+      flame.scale.set(1.8, 1, 0.6); flame.position.set(0, 0.32, d / 2 - 0.05); g.add(flame);
+      const L = new THREE.PointLight(0xff8a40, 1.4, 6, 1.6); L.position.set(0, 0.6, d / 2 + 0.4); g.add(L);
+      FLICKER.push({ light: L, base: 1.4 });
+      break;
+    }
+    case 'canape': {
+      b(w, 0.42, d, fabric, 0, 0.21, 0);
+      b(w, 0.5, 0.25, fabric, 0, 0.67, -d / 2 + 0.12);
+      for (const sx of [-1, 1]) b(0.2, 0.35, d, fabric, sx * (w / 2 - 0.1), 0.55, 0);
+      for (const sx of [-1, 1]) b(w * 0.42, 0.12, d * 0.72, linen, sx * w * 0.24, 0.5, 0.05);
+      break;
+    }
+    case 'fauteuil': {
+      b(w, 0.42, d, fabric, 0, 0.21, 0);
+      b(w, 0.55, 0.22, fabric, 0, 0.7, -d / 2 + 0.11);
+      for (const sx of [-1, 1]) b(0.16, 0.32, d, fabric, sx * (w / 2 - 0.08), 0.56, 0);
+      break;
+    }
+    case 'baignoire': {
+      b(w, 0.6, d, white, 0, 0.3, 0);
+      b(w - 0.14, 0.04, d - 0.14, water, 0, 0.5, 0);
+      b(0.1, 0.1, 0.1, steel, 0, 0.62, -d / 2 + 0.12);
+      break;
+    }
+    case 'lavabo': {
+      b(0.24, 0.8, 0.24, white, 0, 0.4, 0);
+      b(w, 0.12, d, white, 0, 0.86, 0);
+      b(0.03, 0.14, 0.03, steel, 0, 1.0, -d / 2 + 0.1);
+      break;
+    }
+    case 'wc': {
+      b(w * 0.7, 0.4, d * 0.6, white, 0, 0.2, d * 0.1);
+      b(w * 0.8, 0.45, 0.2, white, 0, 0.6, -d / 2 + 0.12);
+      break;
+    }
+    case 'piano': {
+      b(w, 1.0, d, black, 0, 0.5, 0);
+      b(w + 0.02, 0.06, d + 0.12, black, 0, 1.02, -0.05);
+      b(w * 0.8, 0.03, 0.16, white, 0, 0.82, d / 2 - 0.08);
+      break;
+    }
+    case 'tabouret': b(w, 0.06, d, wood, 0, 0.48, 0); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b(0.04, 0.46, 0.04, dark, sx * (w / 2 - 0.06), 0.23, sz * (d / 2 - 0.06)); break;
+    case 'etabli': {
+      b(w, 0.08, d, wood, 0, 0.9, 0);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b(0.07, 0.88, 0.07, dark, sx * (w / 2 - 0.1), 0.44, sz * (d / 2 - 0.1));
+      for (let xx = -w / 2 + 0.5; xx < w / 2 - 0.3; xx += 0.9) {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.18, 12), terra);
+        pot.position.set(xx, 1.0, 0); g.add(shadowed(pot));
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), green);
+        leaf.position.set(xx, 1.25, 0); g.add(shadowed(leaf));
+      }
+      break;
+    }
+    case 'buffet': b(w, 1.0, d, wood, 0, 0.5, 0); for (const sx of [-1, 1]) b(0.03, 0.8, 0.03, dark, sx * w * 0.25, 0.5, d / 2 + 0.02); break;
+    case 'autel': {
+      b(w, 1.1, d, marble, 0, 0.55, 0);
+      b(0.06, 0.4, 0.06, brassAltar(), 0, 1.35, 0);
+      b(0.25, 0.06, 0.06, brassAltar(), 0, 1.4, 0);
+      break;
+    }
+    case 'banc': b(w, 0.5, d, wood, 0, 0.25, 0); b(w, 0.9, 0.08, wood, 0, 0.8, -d / 2 + 0.04); break;
+    case 'escalier': {
+      const n = 8;
+      for (let i = 0; i < n; i++) {
+        const hh = 0.2 * (i + 1);
+        b(w, hh, d / n, wood, 0, hh / 2, d / 2 - (i + 0.5) * (d / n));
+      }
+      for (const sx of [-1, 1]) b(0.06, 1.2, d, dark, sx * (w / 2 - 0.03), 1.0, 0);
+      break;
+    }
+    case 'pilier': {
+      b(1.0, 0.15, 1.0, marble, 0, 0.075, 0);
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 2.4, 16), marble);
+      col.position.y = 1.35; g.add(shadowed(col));
+      b(1.05, 0.15, 1.05, marble, 0, 2.62, 0);
+      break;
+    }
+    case 'console': b(w, 0.06, d, wood, 0, 0.9, 0); for (const sx of [-1, 1]) b(0.05, 0.88, d - 0.1, dark, sx * (w / 2 - 0.1), 0.44, 0); break;
+    default: { // type inconnu : boîte simple
+      b(w, 0.8, d, wood, 0, 0.4, 0);
+    }
+  }
+  return g;
+}
+let BRASS_ALTAR = null;
+function brassAltar() { return BRASS_ALTAR || (BRASS_ALTAR = std(0x9a7a3c, 0.35, 0.8)); }
+
 function buildMap(map) {
   if (!renderer || !map || builtMap === map.id) return;
   builtMap = map.id;
+  // château en ruine : brouillard plus dense et plus chaud, la vision s'arrête vite
+  if (scene && scene.fog) { const ch = map.id === 'chateau'; scene.fog.color.setHex(ch ? 0x1c1510 : 0x030405); scene.fog.near = ch ? 5 : 5; scene.fog.far = ch ? 17 : 20; }
   makeTextures();
   if (mapGroup) scene.remove(mapGroup);
   FLICKER.length = 0;
@@ -1400,15 +1790,23 @@ function buildMap(map) {
     mapGroup.add(dm); doorMeshes.push(dm);
   }
   const furnColors = [0x4a3324, 0x7a5a3c, 0x2e2a2a, 0x8a7a64];
-  (map.furniture || []).forEach(([x, y, w, h], i) => {
-    const fh = w * h > 2 ? 0.9 : 0.75;
+  (map.furniture || []).forEach(([x, y, w, h, type], i) => {
+    if (type) {   // mobilier typé (manoir)
+      const f = furnitureMesh(type, w, h);
+      f.position.set(x + w / 2, 0, y + h / 2);
+      mapGroup.add(f);
+      return;
+    }
+    const fh = w * h > 2 ? 0.9 : 0.75;   // autres cartes : boîtes simples
     const f = shadowed(new THREE.Mesh(new THREE.BoxGeometry(w, fh, h), new THREE.MeshStandardMaterial({ color: furnColors[i % furnColors.length], roughness: 0.8 })));
     f.position.set(x + w / 2, fh / 2, y + h / 2);
     mapGroup.add(f);
   });
+  // décor de la carte (tapis, bougies, tableaux, lustres) : la table DECOR était jusqu'ici inutilisée
+  for (const d of DECOR[map.id] || []) mapGroup.add(makeDecor(d));
   // quelques lampes réparties dans la carte (positions calculées pour chaque plan)
   const spots = map.id === 'manoir'
-    ? [[30, 8], [30, 21], [30, 34], [10, 21], [50, 21]]
+    ? [[30, 8], [30, 21], [30, 34], [10, 10], [10, 23.5], [50, 3.5], [50, 10], [50, 31.5]]
     : Array.from({ length: Math.ceil(map.w / 16) }, (_, i) => [8 + i * 16, map.h / 2]);
   const lk = map.id === 'manoir' ? 1.3 : 1.0;
   for (const [x, z] of spots) {
@@ -1433,23 +1831,94 @@ function syncActors() {
       a = { root, tx: p.pos.x, tz: p.pos.y, alive: true, skin: p.skin, anim: 'repos', animT0: 0 };
       actors.set(p.id, a);
     }
+    // recul : un joueur tué juste après un tir est projeté à l'opposé du tireur
+    if (a.alive && !p.alive && dernierTir && performance.now() - dernierTir.t < 1500) {
+      const dx = p.pos.x - dernierTir.x, dz = p.pos.y - dernierTir.y, l = Math.hypot(dx, dz) || 1;
+      a.recul = { x: dx / l, z: dz / l, t0: performance.now() };
+      a.root.userData.w0 = 2.5; a.root.userData.v0x = a.recul.x * 2.0; a.root.userData.v0z = a.recul.z * 2.0;
+      a.root.rotation.y = Math.atan2(-a.recul.x, -a.recul.z);   // le corps tombe dans la direction opposée au tireur
+    }
+    // mort : le corps qui tombe devient fluorescent tout de suite (même avant le corps au sol)
+    if (a.alive && !p.alive && p.cobaye && !a.root.userData.emis) rendreFluorescent(a.root, a.root);
     a.tx = p.pos.x; a.tz = p.pos.y; a.alive = p.alive;
   }
   for (const [id, a] of actors) if (!seen.has(id)) { scene.remove(a.root); actors.delete(id); }
+  // étranglements en cours : le serveur indique qui serre qui (cible) et s'il est dans le dos
+  for (const a of actors.values()) { a.victime = false; a.victimeDos = false; }
+  for (const p of players) {
+    if (!p.cible) continue;
+    const a = actors.get(p.id), v = actors.get(p.cible);
+    const tgt = players.find(q => q.id === p.cible);
+    if (a) { a.cible = p.cible; a.cibleDos = !!p.cibleDos; a.cibleX = tgt ? tgt.pos.x : a.root.position.x; a.cibleZ = tgt ? tgt.pos.y : a.root.position.z; }
+    if (v) { v.victime = true; v.victimeDos = !!p.cibleDos; }
+  }
+  for (const a of actors.values()) if (!a.cible) a.cibleDos = false;
 }
 
 // Les corps : allongés au sol, avec le signal rouge
+// Objets à ramasser : une petite forme flottante avec une lueur, recréée depuis l'état du serveur
+const itemMeshes = new Map();
+function makeItemMesh(kind) {
+  const g = new THREE.Group();
+  const col = kind === 'gilet' ? 0xe0812c : kind === 'chargeur' ? 0xd7c15a : kind === 'jumelles' ? 0x4fb3ff : 0xf0f0f0;
+  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, emissive: col, emissiveIntensity: 0.25 });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.2), mat); box.position.y = 0.22; g.add(box);
+  if (kind === 'trousse') {
+    const red = new THREE.MeshStandardMaterial({ color: 0xc62828, emissive: 0x501010, emissiveIntensity: 0.4 });
+    const a = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.03), red); a.position.set(0, 0.22, 0.12); g.add(a);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.2), red); b.position.set(0, 0.22, 0.12); g.add(b);
+  }
+  const glow = glowSprite(); glow.material.color.setHex(col); glow.scale.set(0.9, 0.9, 1); glow.position.y = 0.3; g.add(glow);
+  g.userData.glow = glow;
+  return g;
+}
+function syncItems(items) {
+  const vus = new Set();
+  for (const it of items || []) {
+    vus.add(it.id);
+    let m = itemMeshes.get(it.id);
+    if (!m) { m = makeItemMesh(it.kind); m.position.set(it.at.x, 0, it.at.y); scene.add(m); itemMeshes.set(it.id, m); }
+  }
+  for (const [id, m] of itemMeshes) if (!vus.has(id)) { scene.remove(m); itemMeshes.delete(id); }
+}
+function animerObjets(t) {
+  for (const m of itemMeshes.values()) {
+    m.children[0].position.y = 0.22 + Math.sin(t * 2.2 + m.position.x) * 0.05;
+    m.children[0].rotation.y = t * 1.4;
+    m.userData.glow.material.opacity = 0.55 + 0.35 * Math.sin(t * 3.1 + m.position.z);
+  }
+}
+
+// Corps du Cobaye uniquement : tout le corps brille en rouge (qui pulse), avec le signal rouge à travers les murs
+function rendreFluorescent(g, f) {
+  const mats = [], meshes = [];
+  f.traverse(o => { if (o.isMesh && o.material && o.material.emissive) meshes.push(o); });
+  for (const o of meshes) {
+    o.material = o.material.clone();
+    o.material.emissive.set(0xff2020);            // corps du Cobaye : rouge fluo
+    o.material.emissiveIntensity = 0.6;
+    mats.push(o.material);
+    // signal rouge à travers les murs : ne s'affiche que là où le corps est caché (test de profondeur inversé)
+    const halo = new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({
+      color: 0xff2a2a, transparent: true, opacity: 0.4, depthTest: true, depthWrite: false, depthFunc: THREE.GreaterDepth }));
+    halo.renderOrder = 999;
+    o.add(halo);
+  }
+  g.userData.emis = mats;
+}
 function syncBodies() {
-  const key = bodies.map(b => b.id + ':' + b.at.x + ',' + b.at.y).join('|');
+  const key = bodies.map(b => b.id + ':' + b.at.x + ',' + b.at.y + ':' + (b.carriedBy || '')).join('|');
   if (key === syncedBodiesKey) return;
   syncedBodiesKey = key;
   for (const g of bodyGroups) scene.remove(g);
   bodyGroups.length = 0;
   for (const b of bodies) {
     const g = new THREE.Group();
+    g.userData.carriedBy = b.carriedBy || null;
     const f = makeAvatar(null, 'corps' + b.id, 'classique');
-    f.rotation.z = Math.PI / 2; f.position.y = 0.12;
+    simulerChute(f, 4); poseAvatar(f, 'mort', 0, 0);
     g.add(f);
+    if (b.cobaye) rendreFluorescent(g, f);
     const glow = glowSprite(); glow.scale.set(2.2, 2.2, 1); glow.position.y = 0.2;
     g.add(glow); g.userData.glow = glow;
     g.position.set(b.at.x, 0, b.at.y);
@@ -1501,24 +1970,159 @@ if (TOUCH) $('touch').style.display = 'block';
   look.addEventListener('pointerup', endLook);
   look.addEventListener('pointercancel', endLook);
 }
-$('tbMain').addEventListener('pointerdown', e => { e.preventDefault(); act(me && me.role === 'killer' ? 'strangle' : 'shoot'); });
+$('tbMain').addEventListener('pointerdown', e => { e.preventDefault(); act(actionPrincipale()); });
 $('tbKnife').addEventListener('pointerdown', e => { e.preventDefault(); act('knife'); });
 $('tbGive').addEventListener('pointerdown', e => { e.preventDefault(); act('give'); });
 
 // Clavier et souris
 const MOVE_KEYS = new Set(['w', 'a', 's', 'd', 'z', 'q', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
+// Touches d'action réglables (sauvegardées dans le navigateur)
+const BINDS_DEF = { etrangle: 'e', couteau: 'k', tirer: ' ', donner: 'g', sac: 'i', corps: 'f', crocheter: 'x' };
+const BINDS_NOMS = { etrangle: 'Étrangler (Tueur)', couteau: 'Couteau', tirer: 'Tirer / action principale', donner: 'Donner une balle', sac: 'Ouvrir le sac', corps: 'Prendre / poser un corps', crocheter: 'Crocheter une porte (fausse clé)' };
+let BINDS = { ...BINDS_DEF };
+try { BINDS = { ...BINDS_DEF, ...JSON.parse(localStorage.getItem('fr_touches') || '{}') }; } catch (e) {}
+const TOUCHES_INTERDITES = new Set(['escape', 'enter', 'm', 'w', 'a', 's', 'd', 'z', 'q', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
+let ecoute = null;
+function nomTouche(k) { return k === ' ' ? 'Espace' : (k || '').length === 1 ? k.toUpperCase() : k; }
+function dessinerTouches() {
+  $('touchesList').innerHTML = Object.keys(BINDS_DEF).map(a => `<div style="display:flex;justify-content:space-between;gap:12px;margin:6px 0"><span>${BINDS_NOMS[a]}</span><button class="secondary small" data-bind="${a}">${nomTouche(BINDS[a])}</button></div>`).join('');
+  for (const b of $('touchesList').querySelectorAll('[data-bind]')) b.onclick = () => { ecoute = b.dataset.bind; b.textContent = '…'; };
+}
+$('touchesBtn').onclick = () => { dessinerTouches(); $('touchesModal').style.display = 'flex'; };
+$('touchesFermer').onclick = () => { ecoute = null; $('touchesModal').style.display = 'none'; };
+// Classement : les 20 meilleurs joueurs par victoires
+$('classementBtn').onclick = async () => {
+  $('classementModal').style.display = 'flex';
+  $('classementList').textContent = 'Chargement…';
+  try {
+    const d = await api('classement');
+    const lignes = (d.classement || []).map((j, i) => `<div style="display:flex;justify-content:space-between;gap:16px;margin:4px 0"><span>${i + 1}. ${escapeHtml(j.username)}</span><span>${j.wins} victoire${j.wins > 1 ? 's' : ''} · ${j.games} partie${j.games > 1 ? 's' : ''}</span></div>`);
+    $('classementList').innerHTML = lignes.length ? lignes.join('') : 'Personne n\'a encore joué.';
+  } catch (e) { $('classementList').textContent = 'Classement indisponible pour le moment.'; }
+};
+$('classementFermer').onclick = () => { $('classementModal').style.display = 'none'; };
+function enregistrerTouches() { try { localStorage.setItem('fr_touches', JSON.stringify(BINDS)); } catch (e) {} }
+
+// Corps : prendre ou poser le cadavre le plus proche ; un porteur est ralenti
+function porteCorps() { const n = meName(); return !!n && bodies.some(b => b.carriedBy === n); }
+async function toggleCorps() {
+  if (!roomCode || !me) return;
+  const n = meName();
+  const porte = bodies.find(b => b.carriedBy === n);
+  if (porte) { const r = await api('corps', { code: roomCode, action: 'lacher', id: porte.id }).catch(() => null); if (r && r.ok) banner('Tu poses le corps.'); return; }
+  let proche = null, dmin = 1.4;
+  for (const b of bodies) { if (b.carriedBy) continue; const d = Math.hypot(b.at.x - myPos.x, b.at.y - myPos.y); if (d < dmin) { dmin = d; proche = b; } }
+  if (!proche) return banner('Aucun corps à portée.');
+  const r = await api('corps', { code: roomCode, action: 'prendre', id: proche.id }).catch(() => null);
+  if (r && !r.ok) banner(r.message || 'Impossible.'); else if (r) banner('Tu portes le corps. Appuie sur la touche pour le poser.');
+}
+// Pousser un cadavre : en avançant vers lui, il bouge (0,6 m au plus par geste, sans traverser les murs)
+let dernierePoussee = 0;
+let rayonXJusqu = 0, rayonXActif = false;
+// Coupure de courant : même instant pour tous (calculé depuis l'heure de début de partie)
+let partieDebut = null, coupureEtat = false, dernierTir = null;
+const COUPURE_CYCLE = 150000, COUPURE_DUREE = 6000, COUPURE_DEBUT = 60000;
+// Lustre qui tombe dans le hall : une fois toutes les 4 min, à la même seconde pour tous (visuel seulement)
+const LUSTRE_CYCLE = 240000, LUSTRE_HEURE = 120000, LUSTRE_CHUTE = 1.2;
+let lustreMesh = null, lustreFait = -1;
+function makeLustre() {
+  const g = new THREE.Group();
+  const metal = std(0x8a6b2c, 0.35, 0.8);
+  g.add(part(new THREE.CylinderGeometry(0.05, 0.05, 1.2, 8), metal, 0, 0.6, 0));
+  g.add(part(new THREE.TorusGeometry(0.8, 0.06, 8, 24), metal, 0, 0, 0));
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2;
+    const b = part(new THREE.SphereGeometry(0.12, 10, 8), std(0xffe2a8, 0.2, 0), Math.cos(a) * 0.8, -0.15, Math.sin(a) * 0.8);
+    b.material.emissive = new THREE.Color(0xffc070); b.material.emissiveIntensity = 1;
+    g.add(b);
+  }
+  return g;
+}
+function lustreFrame(now) {
+  if (!scene || !partieDebut || over || !mapInfo) { if (lustreMesh) lustreMesh.visible = false; return; }
+  if (!lustreMesh) { lustreMesh = makeLustre(); scene.add(lustreMesh); }
+  const ecoule = now - partieDebut;
+  const pos = ecoule % LUSTRE_CYCLE, cycleN = Math.floor(ecoule / LUSTRE_CYCLE);
+  const tt = (pos - LUSTRE_HEURE) / 1000;
+  const dansChute = ecoule >= LUSTRE_HEURE && tt >= 0 && tt <= LUSTRE_CHUTE + 0.1;
+  lustreMesh.visible = dansChute;
+  if (!dansChute) return;
+  const k = Math.min(1, tt / LUSTRE_CHUTE);
+  lustreMesh.position.set(mapInfo.w / 2, 4.2 - 3.9 * k * k, mapInfo.h / 2);
+  if (tt >= LUSTRE_CHUTE && lustreFait !== cycleN) {
+    lustreFait = cycleN;
+    if (soundOn) sfx.death();
+    flashEcran('rgba(255,200,120,.25)');
+    banner('Un lustre s\'effondre dans le hall !');
+  }
+}
+function coupureActive(now) {
+  if (!partieDebut || over) return false;
+  const ecoule = now - partieDebut;
+  return ecoule > COUPURE_DEBUT && (ecoule % COUPURE_CYCLE) < COUPURE_DUREE;
+}
+// Fausse clé : une porte crochetée reste ouverte pour nous pendant 20 s (le serveur vérifie aussi)
+let crochetPorte = null, crochetJusqu = 0;
+async function crocheter() {
+  if (!roomCode || !me || !me.alive) return;
+  let proche = null, dmin = 3;
+  for (const d of mapInfo.doors || []) {
+    const [rx, ry, rw, rh] = d.rect; const dd = Math.hypot(rx + rw / 2 - myPos.x, ry + rh / 2 - myPos.y);
+    if (dd < dmin) { dmin = dd; proche = d; }
+  }
+  if (!proche) return banner('Aucune porte à portée.');
+  const r = await api('crocheter', { code: roomCode, door: proche.id }).catch(() => null);
+  if (!r) return;
+  if (!r.ok) return banner(r.message || 'Impossible.');
+  crochetPorte = proche.id; crochetJusqu = performance.now() + 20000;
+  banner('Porte crochetée : ouverte pendant 20 secondes.');
+}
+function pousserCorps(dx, dz) {
+  if (!roomCode || !me || !me.alive || performance.now() - dernierePoussee < 350) return;
+  for (const b of bodies) {
+    if (b.carriedBy) continue;
+    const vx = b.at.x - myPos.x, vy = b.at.y - myPos.y, ln = Math.hypot(vx, vy);
+    if (ln > 0.9 || ln < 0.01) continue;
+    if (dx * vx + dz * vy < 0) continue;   // on ne pousse que si on avance vers le corps
+    dernierePoussee = performance.now();
+    api('corps', { code: roomCode, action: 'pousser', id: b.id, dx: vx / ln * 0.6, dy: vy / ln * 0.6 }).catch(() => {});
+    return;
+  }
+}
+
 addEventListener('keydown', e => {
+  if (ecoute) {   // on attend la nouvelle touche
+    e.preventDefault();
+    const kk = e.key.toLowerCase();
+    if (kk === 'escape') { ecoute = null; dessinerTouches(); return; }
+    if (TOUCHES_INTERDITES.has(kk)) { banner('Cette touche est réservée au déplacement ou au menu.'); ecoute = null; dessinerTouches(); return; }
+    // si la touche est déjà prise par une autre action, on échange
+    for (const a of Object.keys(BINDS)) if (a !== ecoute && BINDS[a] === kk) BINDS[a] = BINDS[ecoute];
+    BINDS[ecoute] = kk; ecoute = null; enregistrerTouches(); dessinerTouches();
+    return;
+  }
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   const k = e.key.toLowerCase();
   if (k === 'm') { audioInit(); setSound(!soundOn); return; }
   if (!roomCode || !me || over) return;
   if (MOVE_KEYS.has(k)) { keys.add(k); e.preventDefault(); return; }
-  if (k === 'e') act('strangle');
-  if (k === 'k') act('knife');
-  if (k === ' ') { e.preventDefault(); act('shoot'); }
-  if (k === 'g') act('give');
+  if (k === BINDS.etrangle && !e.repeat) act('strangle');
+  if (k === BINDS.couteau) act('knife');
+  if (k === BINDS.tirer) { e.preventDefault(); act('shoot'); }
+  if (k === BINDS.donner) act('give');
+  if (k === BINDS.sac) toggleSac();
+  if (k === BINDS.corps && !e.repeat) toggleCorps();
+  if (k === BINDS.crocheter && !e.repeat) crocheter();
 });
-addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  keys.delete(k);
+  // relâcher la touche d'étranglement arrête l'étranglement en cours (côté Tueur)
+  if (k === BINDS.etrangle && strangleStart && roomCode) {
+    strangleStart = null;
+    api('annuler', { code: roomCode }).then(() => banner('Étranglement arrêté.')).catch(() => {});
+  }
+});
 
 $('stage3d').addEventListener('click', () => {
   if (renderer && document.pointerLockElement !== renderer.domElement) renderer.domElement.requestPointerLock();
@@ -1533,7 +2137,7 @@ addEventListener('mousemove', e => {
 });
 addEventListener('mousedown', e => {
   if (!renderer || e.button !== 0 || document.pointerLockElement !== renderer.domElement) return;
-  act(me && me.role === 'killer' ? 'strangle' : 'shoot');
+  act(actionPrincipale());
 });
 
 // Visée : la cible doit être devant soi, dans un cône
@@ -1548,6 +2152,11 @@ function aimTarget(max, cone) {
     if (d < bd) { bd = d; best = p; }
   }
   return best;
+}
+
+// Clic / bouton principal : étrangler pour un Tueur (sauf en dernier debout), sinon tirer
+function actionPrincipale() {
+  return me && me.role === 'killer' && me.mode !== 'dernier' ? 'strangle' : 'shoot';
 }
 
 async function act(kind) {
@@ -1567,6 +2176,8 @@ async function act(kind) {
   try {
     const d = await api('action', { code: roomCode, ...body });
     if (!d.ok) return banner(d.message || 'Action impossible.');
+    if (kind === 'knife') sfx.knife();
+    if (kind === 'give') sfx.give();
     if (kind === 'strangle') {
       strangleStart = performance.now();
       setTimeout(() => api('resolve', { code: roomCode }).catch(() => {}), STRANGLE_MS + 300);
@@ -1581,7 +2192,7 @@ function blockedAt(x, y) {
   const hit = ([wx, wy, ww, wh]) => x > wx - r && x < wx + ww + r && y > wy - r && y < wy + wh + r;
   for (const w of mapInfo.walls || []) if (hit(w)) return true;
   for (const f of mapInfo.furniture || []) if (hit(f)) return true;
-  for (const d of mapInfo.doors || []) if (!(myKeyArg === true || myKeyArg === d.id) && hit(d.rect)) return true;
+  for (const d of mapInfo.doors || []) if (!(myKeyArg === true || myKeyArg === d.id || (crochetPorte === d.id && performance.now() < crochetJusqu)) && hit(d.rect)) return true;
   return false;
 }
 
@@ -1601,11 +2212,20 @@ function frame(now) {
     const len = Math.hypot(ix, iz);
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const dx = ((-iz) * fx + ix * rx) / len, dz = ((-iz) * fz + ix * rz) / len;
-    const step = WALK * dt;
+    const step = WALK * dt * (porteCorps() ? 0.6 : 1);
     if (!blockedAt(myPos.x + dx * step, myPos.y)) myPos.x += dx * step;
     if (!blockedAt(myPos.x, myPos.y + dz * step)) myPos.y += dz * step;
+    pousserCorps(dx, dz);
     if (roomCode && now - lastSent > 200) {
-      api('move', { code: roomCode, x: myPos.x, y: myPos.y }).catch(() => {});
+      api('move', { code: roomCode, x: myPos.x, y: myPos.y }).then(r => {
+        if (r && r.picked) {
+          const noms = { gilet: 'Gilet pare-balles', chargeur: 'Chargeur (+2 balles)', trousse: 'Trousse de premiers secours (+1 balle)', jumelles: 'Jumelles (5 s à travers les murs)', fausse_cle: 'Fausse clé (touche X sur une porte)' };
+          if (soundOn) sfx.pickup();
+          banner('Objet ramassé : ' + (noms[r.picked] || r.picked));
+          flashEcran('rgba(255,230,160,.22)');
+          if (r.picked === 'jumelles') rayonXJusqu = performance.now() + 5000;
+        }
+      }).catch(() => {});
       lastSent = now;
     }
   }
@@ -1621,13 +2241,53 @@ function frame(now) {
     a.root.position.x += ddx * k;
     a.root.position.z += ddz * k;
     a.phase = (a.phase || 0) + dt * (moving ? 7 : 0);
-    const anim = a.alive ? (moving ? 'marche' : 'repos') : 'mort';
+    // étranglement en cours (reçu du serveur) : le tueur serre, la victime se tient le cou
+    const strangler = !!a.cible, victim = a.victime;
+    if (!strangler) a.cible = null;
+    const anim = !a.alive ? 'mort' : strangler ? (a.cibleDos ? 'etrangle2' : 'etrangle') : victim ? (a.victimeDos ? 'cou2' : 'cou') : (moving ? 'marche' : 'repos');
     if (anim !== a.anim) { a.anim = anim; a.animT0 = now / 1000; }
+    if (strangler) { const d = Math.hypot(a.cibleX - a.root.position.x, a.cibleZ - a.root.position.z); a.root.userData.reach = Math.max(0.25, Math.min(0.52, d - 0.12)); }
     poseAvatar(a.root, anim, now / 1000 - a.animT0, dt);
-    a.root.visible = a.alive || !me.alive;
+    if (!a.alive && a.root.userData.phys) {   // glissement du corps : vient de la simulation
+      a.root.position.x = a.tx + a.root.userData.phys.sx;
+      a.root.position.z = a.tz + a.root.userData.phys.sz;
+    }
+    // un mort reste visible le temps de la chute, puis le corps au sol (bodyGroups) prend le relais
+    const chute = !a.alive && now / 1000 - a.animT0 < 1.6;
+    a.root.visible = a.alive || !me.alive || chute;
   }
-  for (const f of FLICKER) f.light.intensity = f.base * (0.92 + 0.08 * Math.sin(now * 0.011 + f.base * 13) * Math.sin(now * 0.0031));
-  for (const g of bodyGroups) g.userData.glow.material.opacity = 0.55 + 0.35 * Math.sin(now / 180);
+  const coupure = coupureActive(Date.now());
+  if (coupure !== coupureEtat) { coupureEtat = coupure; if (coupure && soundOn) sfx.signal(); if (coupure) banner('Coupure de courant…'); }
+  lustreFrame(Date.now());
+  const gainLampe = coupure ? 0.03 : 1;
+  if (lamp) lamp.intensity = 1.1 * gainLampe;
+  for (const f of FLICKER) f.light.intensity = gainLampe * f.base * (0.92 + 0.08 * Math.sin(now * 0.011 + f.base * 13) * Math.sin(now * 0.0031));
+  for (const g of bodyGroups) {
+    if (g.userData.glow) g.userData.glow.visible = false;          // la lueur ponctuelle n'est plus utilisée
+    for (const m of (g.userData.emis || [])) m.emissiveIntensity = 0.45 + 0.25 * Math.sin(now / 180);
+  }
+  for (const a of actors.values()) {
+    for (const m of (a.root.userData.emis || [])) m.emissiveIntensity = 0.45 + 0.25 * Math.sin(now / 180);
+  }
+  // jumelles : les autres joueurs restent visibles à travers les murs quelques secondes
+  const rayonX = now < rayonXJusqu;
+  if (rayonX !== rayonXActif) {
+    rayonXActif = rayonX;
+    for (const a of actors.values()) a.root.traverse(o => { if (o.material) { o.material.depthTest = !rayonX; o.renderOrder = rayonX ? 999 : 0; } });
+  }
+  // un corps porté suit son porteur
+  // les corps au sol restent simulés : ils réagissent en continu (poussée, porté, bascule)
+  for (const g of bodyGroups) {
+    const dtCorps = Math.min(0.05, (now - (g.userData.tDernier ?? now)) / 1000);
+    g.userData.tDernier = now;
+    if (g.children[0]) poseAvatar(g.children[0], 'mort', 0, dtCorps);
+  }
+  for (const g of bodyGroups) {
+    const c = g.userData.carriedBy;
+    if (!c) continue;
+    if (c === meName()) g.position.set(myPos.x, 0, myPos.y);
+    else if (actors.get(c)) g.position.set(actors.get(c).root.position.x, 0, actors.get(c).root.position.z);
+  }
 
   const bar = $('strangleBar');
   if (strangleStart) {
@@ -1635,6 +2295,9 @@ function frame(now) {
     bar.style.display = 'block'; bar.firstElementChild.style.width = (pct * 100) + '%';
     if (pct >= 1) strangleStart = null;
   } else bar.style.display = 'none';
+  $('stage').classList.toggle('etrangle', !!strangleStart);
+  animerObjets(now / 1000);
+  if (strangleStart && now - lastBattement > 900) { lastBattement = now; if (soundOn) sfx.heartbeat(0.8); }
 
   noises.length = 0;
   renderer.render(scene, camera);
@@ -1813,7 +2476,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ═════════ SALONS PUBLICS (liste rafraîchie sur l'écran d'entrée) ═════════
-const MAP_NOMS = { manoir: 'Le manoir', paquebot: 'Le paquebot', train: 'Le train', random: 'Carte mystère' };
+const MAP_NOMS = { manoir: 'Le manoir', paquebot: 'Le paquebot', train: 'Le train', chateau: 'Le château en ruine', random: 'Carte mystère' };
 async function chargerPublics() {
   if (roomCode || !token) return;
   const box = $('publicList');
@@ -1842,36 +2505,45 @@ async function chargerPublics() {
 setInterval(chargerPublics, 6000);
 chargerPublics();
 
-// ═════════ INTRO : l'œil s'ouvre, promenade dans le manoir ═════════
+// ═════════ INTRO : les paupières s'ouvrent, l'œil se dilate, tu entres dans le manoir ═════════
+const T_MARCHE = 9400;   // fin de la promenade devant la porte
+const INTRO_FIN = 14400;
+const PORTE = { x: 0, y: 1.2, z: -37.8 };
+const clamp01 = v => Math.min(1, Math.max(0, v));
+// Valeur à l'instant ms, interpolée en douceur entre des repères [temps, valeur]
+const introKeys = (ms, pts) => {
+  if (ms <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (ms <= pts[i][0]) {
+      const [t0, v0] = pts[i - 1], [t1, v1] = pts[i];
+      const p = (ms - t0) / (t1 - t0), e = p * p * (3 - 2 * p);
+      return v0 + (v1 - v0) * e;
+    }
+  }
+  return pts[pts.length - 1][1];
+};
+
 function playIntro() {
   const intro = $('intro');
-  if (!intro || new URLSearchParams(location.search).has('apercu')) return;
+  const q = new URLSearchParams(location.search);
+  if (!intro || q.has('apercu') || q.has('scene')) return;
+  const bande = q.has('bande');
   intro.hidden = false;
-  const cv = $('introCv');
-  let fini = false, rend = null;
-  const rs = () => {
-    if (!rend) return;
-    const w = innerWidth, h = innerHeight;
-    rend.setSize(w, h, false);
-    cam.aspect = w / h; cam.updateProjectionMatrix();
-  };
-  const stop = () => {
-    if (fini) return;
-    fini = true;
-    intro.classList.add('out');
-    setTimeout(() => {
-      intro.remove();
-      removeEventListener('resize', rs);
-      if (rend) { rend.dispose(); rend.forceContextLoss(); rend = null; }
-    }, 900);
-  };
-  $('introPasse').onclick = stop;
-  let passe = 0;
-  intro.addEventListener('pointerdown', () => { if (++passe > 1) stop(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') stop(); });
+  const cv = $('introCv'), oeil = $('oeil'), iriseG = $('iriseG'), pupille = $('pupille');
+  const lidH = $('lidH'), lidB = $('lidB'), fibres = $('fibres');
 
+  // fibres de l'iris
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * Math.PI * 2, l = document.createElementNS(SVGNS, 'line');
+    l.setAttribute('x1', (100 + Math.cos(a) * 12).toFixed(2)); l.setAttribute('y1', (50 + Math.sin(a) * 12).toFixed(2));
+    l.setAttribute('x2', (100 + Math.cos(a) * 29).toFixed(2)); l.setAttribute('y2', (50 + Math.sin(a) * 29).toFixed(2));
+    fibres.appendChild(l);
+  }
+
+  // Scène 3D : un couloir de 44 m (vers -z), parquet, papier peint, bougies
   if (!TEX.wallpaper) makeTextures();
-  rend = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  const rend = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
   rend.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   rend.outputEncoding = THREE.sRGBEncoding;
   rend.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1881,9 +2553,6 @@ function playIntro() {
   sc.fog = new THREE.Fog(0x030405, 2, 20);
   const cam = new THREE.PerspectiveCamera(SET.fov, 1, 0.05, 60);
   sc.add(new THREE.HemisphereLight(0x3a4358, 0x0a0908, 0.5));
-  addEventListener('resize', rs); rs();
-
-  // Couloir de 44 m, dans le sens de la marche (vers -z)
   const L = 44, H = 2.7, ZC = -16;
   const tex = (src, rx, ry) => { const t = src.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.needsUpdate = true; return t; };
   const wallMat = new THREE.MeshStandardMaterial({ map: tex(TEX.wallpaper, L / 3, 1), roughness: 0.9 });
@@ -1897,49 +2566,226 @@ function playIntro() {
   left.rotation.y = Math.PI / 2; left.position.set(-2, H / 2, ZC); sc.add(left);
   const right = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat);
   right.rotation.y = -Math.PI / 2; right.position.set(2, H / 2, ZC); sc.add(right);
-
-  // Fond du couloir : une porte chaude qui attend le joueur
-  const porte = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.2), new THREE.MeshBasicMaterial({ color: 0xffc88a }));
-  porte.position.set(0, 1.1, -37.9); sc.add(porte);
-
-  // Bougies : chacune vacille à son rythme
+  // Porte au fond du couloir, sur une charnière à gauche ; une pièce chaude l'attend derrière
+  const boisPorte = new THREE.MeshStandardMaterial({ map: tex(TEX.wood, 1, 1), roughness: 0.5 });
+  const cadre = new THREE.MeshStandardMaterial({ color: 0x140c08, roughness: 0.8 });
+  const cadreM = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.6, 0.08), cadre);
+  cadreM.position.set(0, 1.3, -37.84); sc.add(cadreM);
+  const charniere = new THREE.Group();
+  charniere.position.set(-0.65, 0, -37.8); sc.add(charniere);
+  const porteM = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.3, 0.12), boisPorte);
+  porteM.position.set(0.65, 1.15, 0); charniere.add(porteM);
+  const poignee = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.8, roughness: 0.3 }));
+  poignee.position.set(1.15, 1.1, 0.08); charniere.add(poignee);
+  const lueur = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.04), new THREE.MeshBasicMaterial({ color: 0xffc88a }));
+  lueur.position.set(0, 0.03, -37.73); sc.add(lueur);
+  const lumierePorte = new THREE.PointLight(0xffb070, 2.4, 10, 1.2);
+  lumierePorte.position.set(0, 1.6, -35.2); sc.add(lumierePorte);
+  // Pièce derrière la porte : sol, murs, plafond, lumière chaude
+  const pieceSol = new THREE.Mesh(new THREE.PlaneGeometry(6, 10), floorMat);
+  pieceSol.rotation.x = -Math.PI / 2; pieceSol.position.set(0, 0, -43); sc.add(pieceSol);
+  const pieceToit = new THREE.Mesh(new THREE.PlaneGeometry(6, 10), ceilMat);
+  pieceToit.rotation.x = Math.PI / 2; pieceToit.position.set(0, H, -43); sc.add(pieceToit);
+  const pieceMurG = new THREE.Mesh(new THREE.PlaneGeometry(10, H), wallMat);
+  pieceMurG.rotation.y = Math.PI / 2; pieceMurG.position.set(-3, H / 2, -43); sc.add(pieceMurG);
+  const pieceMurD = new THREE.Mesh(new THREE.PlaneGeometry(10, H), wallMat);
+  pieceMurD.rotation.y = -Math.PI / 2; pieceMurD.position.set(3, H / 2, -43); sc.add(pieceMurD);
+  const pieceFond = new THREE.Mesh(new THREE.PlaneGeometry(6, H), wallMat);
+  pieceFond.position.set(0, H / 2, -48); sc.add(pieceFond);
+  const lumierePiece = new THREE.PointLight(0xffb070, 3, 14, 1.2);
+  lumierePiece.position.set(0, 2.2, -44); sc.add(lumierePiece);
   const bougies = [];
   for (const z of [4, -3, -10, -17, -24, -31]) {
     const l = new THREE.PointLight(0xffb070, 1.3, 9, 1.6);
     l.position.set(0, 2.3, z); sc.add(l);
     bougies.push({ l, base: 1.3, k: Math.random() * 10 });
   }
-  const lumiereFin = new THREE.PointLight(0xffb070, 2.4, 10, 1.2);
-  lumiereFin.position.set(0, 1.6, -35.5); sc.add(lumiereFin);
-
-  // Trajectoire de la caméra : léger zigzag, comme un pas hésitant
   const chemin = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 1.6, 5), new THREE.Vector3(0.3, 1.6, -2), new THREE.Vector3(-0.2, 1.6, -10),
-    new THREE.Vector3(0.4, 1.6, -18), new THREE.Vector3(-0.1, 1.6, -26), new THREE.Vector3(0, 1.6, -34),
+    new THREE.Vector3(0.4, 1.6, -18), new THREE.Vector3(-0.1, 1.6, -26), new THREE.Vector3(0, 1.6, -31),
   ]);
+  const rs = () => {
+    const w = innerWidth, h = innerHeight;
+    rend.setSize(w, h, false);
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+  };
+  rs();
+  addEventListener('resize', rs);
 
-  // Le temps de l'intro avance par images (plafonné à 100 ms) : un PC lent ne saute jamais une partie
+  let dehors = false;
+  // Une seule ligne de temps : chaque élément est calculé à partir de ms
+  const introAt = ms => {
+    const ouv = introKeys(ms, [[600, 0], [2600, 1]]);
+    lidH.style.transform = 'translateY(' + (-ouv * 100).toFixed(2) + '%)';
+    lidB.style.transform = 'translateY(' + (ouv * 100).toFixed(2) + '%)';
+
+    const apparait = introKeys(ms, [[1400, 0], [2300, 1]]);
+    const cligne = introKeys(ms, [[3200, 1], [3380, 0.04], [3560, 1]]);
+    const eteint = introKeys(ms, [[5200, 0], [6000, 1]]);
+    oeil.style.opacity = (apparait * (1 - eteint)).toFixed(3);
+    oeil.style.transform = 'translate(-50%,-50%) scale(' + (0.86 + 0.14 * apparait).toFixed(3) + ',' + cligne.toFixed(3) + ')';
+    iriseG.setAttribute('transform', 'translate(' + introKeys(ms, [[2200, 0], [2500, -9], [2900, 7], [3150, 0]]).toFixed(2) + ' 0)');
+    pupille.setAttribute('r', introKeys(ms, [[3600, 11], [4700, 26]]).toFixed(2));
+
+    // La pupille s'élargit et laisse passer le couloir
+    const rev = introKeys(ms, [[4600, 0], [6900, 1]]);
+    cv.style.clipPath = 'circle(' + (rev * Math.hypot(innerWidth, innerHeight) * 0.55).toFixed(1) + 'px at 50% 50%)';
+
+    // Texte d'accroche
+    document.getElementById('l1').style.opacity = introKeys(ms, [[6000, 0], [7000, 1], [8600, 1], [9400, 0]]).toFixed(3);
+
+    // Lumière et éclair de passage
+    document.getElementById('introFlash').style.opacity = introKeys(ms, [[12200, 0], [12900, 1], [13500, 1], [14200, 0]]).toFixed(3);
+
+    if (ms < 4500) return;
+    // Promenade, puis arrêt devant la porte
+    const p = clamp01((Math.min(ms, T_MARCHE) - 4600) / (T_MARCHE - 4600)), e = p * p * (3 - 2 * p);
+    const pos = chemin.getPointAt(e), vise = chemin.getPointAt(Math.min(1, e + 0.03));
+    // La porte s'ouvre vers l'intérieur de la pièce, sur sa charnière
+    charniere.rotation.y = introKeys(ms, [[T_MARCHE, 0], [10800, 1]]) * 1.75;
+    // Traversée : la caméra avance dans la pièce
+    const traverse = introKeys(ms, [[10000, 0], [12800, 1]]);
+    const zc = pos.z + (-41 - pos.z) * traverse;
+    const sway = ms < 9000 ? Math.sin(ms / 260) * 0.02 : 0;
+    cam.position.set(pos.x, pos.y + sway, ms < T_MARCHE ? pos.z : zc);
+    const bl = clamp01((ms - 9400) / 1200), b2 = clamp01((ms - 10000) / 800);
+    const tx = (vise.x * (1 - bl) + PORTE.x * bl) * (1 - b2) + 0 * b2;
+    const ty = (vise.y * (1 - bl) + PORTE.y * bl) * (1 - b2) + 1.5 * b2;
+    const tz = (vise.z * (1 - bl) + PORTE.z * bl) * (1 - b2) + (-60) * b2;
+    cam.lookAt(tx, ty - 0.05 * (1 - bl), tz);
+    for (const b of bougies) b.l.intensity = b.base * (0.9 + 0.1 * Math.sin(ms * 0.011 + b.k) * Math.sin(ms * 0.0031));
+    if (ms < 13500) rend.render(sc, cam);
+    else if (!dehors) {
+      // Quand l'éclair est plein, on coupe la scène : l'accueil est déjà là, dessous
+      dehors = true;
+      cv.style.visibility = 'hidden';
+      intro.style.background = 'transparent';
+      document.getElementById('introVignette').style.display = 'none';
+      document.getElementById('introTxt').style.display = 'none';
+      $('introPasse').style.display = 'none';
+    }
+  };
+  window.introAt = introAt;
+
+  // La bande-annonce pilote la ligne de temps elle-même : pas de boucle ni de bouton
+  if (bande) { $('introPasse').hidden = true; return; }
+
+  let fini = false;
+  const stop = () => {
+    if (fini) return;
+    fini = true;
+    removeEventListener('resize', rs);
+    intro.remove();
+    rend.dispose(); rend.forceContextLoss();
+  };
+  $('introPasse').onclick = stop;
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') stop(); });
+  let touches = 0;
+  intro.addEventListener('pointerdown', () => { if (++touches > 1) stop(); });
+
+  // Le temps avance par images (plafonné à 100 ms) : un PC lent ne saute jamais de scène
   let el = 0, dernier = null;
-  const image = now => {
+  const frame = now => {
     if (fini) return;
     el += dernier === null ? 0 : Math.min(100, now - dernier);
     dernier = now;
-    if (el > 3600) intro.classList.add('scene');
-    if (el > 11000) intro.classList.add('titre');
-    if (el > 14000) { stop(); return; }
-    const p = Math.min(1, Math.max(0, (el - 3600) / 9500));
-    const e = p * p * (3 - 2 * p);
-    const pos = chemin.getPointAt(e);
-    const vise = chemin.getPointAt(Math.min(1, e + 0.03));
-    cam.position.set(pos.x, pos.y + Math.sin(now / 260) * 0.02, pos.z);
-    cam.lookAt(vise.x, vise.y - 0.05, vise.z);
-    for (const b of bougies) b.l.intensity = b.base * (0.9 + 0.1 * Math.sin(now * 0.011 + b.k) * Math.sin(now * 0.0031));
-    rend.render(sc, cam);
-    requestAnimationFrame(image);
+    if (el >= INTRO_FIN) { stop(); return; }
+    introAt(el);
+    requestAnimationFrame(frame);
   };
-  requestAnimationFrame(image);
+  requestAnimationFrame(frame);
 }
 playIntro();
+
+// ═════════ SCÈNES DE BANDE-ANNONCE : vrai moteur, vrai plan, aucune interface ═════════
+// Utilisé seulement par la bande-annonce (?scene=1). Rien de tout ça n'apparaît pour les joueurs.
+let scenePlay = null;
+function sceneLoad(map, tl) {
+  document.querySelectorAll('.screen, #bg, #intro').forEach(e => e.style.display = 'none');
+  const st = $('stage3d');
+  document.body.appendChild(st);
+  st.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;border-radius:0;z-index:50;';
+  if (!renderer) init3D();
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  lamp.visible = false;
+  for (const a of actors.values()) scene.remove(a.root);
+  actors.clear();
+  for (const g of bodyGroups) scene.remove(g);
+  bodyGroups.length = 0;
+  if (mapGroup) scene.remove(mapGroup);
+  mapGroup = null; builtMap = null;
+  buildMap(map);
+  const flash = new THREE.PointLight(0xffe2a8, 0, 9, 1.4);
+  scene.add(flash);
+  // éclairage de cinéma : une lumière d'ambiance plus douce, pour lire les visages
+  scene.add(new THREE.HemisphereLight(0xb8c4e0, 0x2a1d12, 1.2));
+  renderer.toneMappingExposure = 1.6 * SET.luminosite;
+  scenePlay = { tl, persos: {}, flash };
+  for (const [nom, p] of Object.entries(tl.persos)) {
+    const root = makeAvatar(null, nom, p.skin);
+    scene.add(root);
+    scenePlay.persos[nom] = { root, p, anim: null, animT0: 0, yaw: 0, mort: false, prev: null };
+  }
+}
+// Valeurs interpolées à l'instant sec, à partir de repères [temps_s, v1, v2, ...]
+function sceneKey(keys, sec) {
+  if (sec <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) if (sec <= keys[i][0]) {
+    const v0 = keys[i - 1].slice(1), t0 = keys[i - 1][0], v1 = keys[i].slice(1), t1 = keys[i][0];
+    const q = (sec - t0) / (t1 - t0), e = q * q * (3 - 2 * q);
+    return v0.map((v, k) => v + (v1[k] - v) * e);
+  }
+  return keys[keys.length - 1].slice(1);
+}
+function sceneAt(ms) {
+  const { tl, persos, flash } = scenePlay, sec = ms / 1000;
+  const c = sceneKey(tl.cam, sec);
+  camera.position.set(c[0], c[1], c[2]);
+  camera.lookAt(c[3], c[4], c[5]);
+  for (const f of FLICKER) f.light.intensity = f.base * (0.92 + 0.08 * Math.sin(ms * 0.011 + f.base * 13) * Math.sin(ms * 0.0031));
+  for (const [nom, o] of Object.entries(persos)) {
+    const p = o.p;
+    if (o.mort) continue;
+    if (p.mort !== undefined && sec >= p.mort) {
+      // le corps se couche : même rendu que dans la partie, avec le signal rouge
+      const pos = sceneKey(p.pos, sec);   // position de la scène (la racine n'est pas encore placée à t=0)
+      scene.remove(o.root); o.mort = true;
+      const g = new THREE.Group();
+      const f = makeAvatar(null, 'corps' + nom, p.skin);
+      simulerChute(f, 4); poseAvatar(f, 'mort', 0, 0);
+      g.add(f);
+      const glow = glowSprite(); glow.scale.set(2.2, 2.2, 1); glow.position.y = 0.2;
+      glow.material.depthTest = false;   // le signal se voit à travers les murs
+      g.add(glow); g.userData.glow = glow;
+      g.position.set(pos[0], 0, pos[1]); scene.add(g); bodyGroups.push(g);
+      continue;
+    }
+    const q = sceneKey(p.pos, sec);
+    o.root.position.set(q[0], 0, q[1]);
+    if (p.look) {
+      const l = sceneKey(p.look, sec);
+      o.yaw = Math.atan2(-(l[0] - q[0]), -(l[1] - q[1]));
+    } else if (o.prev) {
+      const dx = q[0] - o.prev[0], dz = q[1] - o.prev[1];
+      if (Math.hypot(dx, dz) > 1e-4) o.yaw = Math.atan2(-dx, -dz);
+    }
+    o.prev = q;
+    o.root.rotation.y = o.yaw;
+    let an = 'repos', t0 = 0;
+    for (const [t, name] of p.anim || []) if (sec >= t) { an = name; t0 = t; }
+    if (an !== o.anim) { o.anim = an; o.animT0 = t0; }
+    poseAvatar(o.root, an, sec - o.animT0, 1 / 24);
+  }
+  for (const g of bodyGroups) g.userData.glow.material.opacity = 0.6 + 0.35 * Math.sin(ms / 180);
+  // éclair du pistolet
+  let k = 0;
+  for (const [t, x, y, z] of tl.flash || []) if (sec >= t && sec < t + 0.15) { k = 6 * (1 - (sec - t) / 0.15); flash.position.set(x, y, z); }
+  flash.intensity = k;
+  renderer.render(scene, camera);
+}
+window.sceneLoad = sceneLoad;
+window.sceneAt = sceneAt;
 </script>
 </body>
 </html>
