@@ -17,7 +17,24 @@
   .center .subtitle { margin-bottom:18px; }
   .twofa { border-top:1px dashed var(--line); margin-top:14px; padding-top:4px; }
   @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; width:min(460px, 94vw); margin:auto;
+  /* aura rouge qui tourne derrière la carte, fondue sur les bords */
+  .screen.active::before { content:""; position:absolute; left:50%; top:50%; width:min(130vmin,1200px); height:min(130vmin,1200px); transform:translate(-50%,-50%);
+          border-radius:50%; pointer-events:none; z-index:0;
+          background:conic-gradient(from 0deg, transparent 0 8%, rgba(196,22,28,.22) 12%, transparent 17%, rgba(201,162,74,.14) 33%, transparent 39%, rgba(196,22,28,.18) 58%, transparent 64%, rgba(201,162,74,.12) 82%, transparent 88%);
+          -webkit-mask:radial-gradient(circle, #000 28%, transparent 68%); mask:radial-gradient(circle, #000 28%, transparent 68%);
+          animation:auraTourne 46s linear infinite; }
+  .screen.active::after { content:""; position:absolute; left:50%; top:50%; width:min(88vmin,820px); height:min(88vmin,820px); transform:translate(-50%,-50%);
+          border-radius:50%; pointer-events:none; z-index:0; border:1px dashed rgba(201,162,74,.18);
+          animation:auraTourne 30s linear infinite reverse; }
+  @keyframes auraTourne { to { transform:translate(-50%,-50%) rotate(360deg); } }
+  /* grand titre : reflet doré qui glisse dans les lettres */
+  h1.vivant { font-size:46px; line-height:1.1; text-shadow:none; color:transparent;
+          background:linear-gradient(100deg, #f3e3c3 0%, #c9a24a 22%, #fff7e6 38%, #c4161c 55%, #f3e3c3 72%, #c9a24a 100%);
+          background-size:260% auto; -webkit-background-clip:text; background-clip:text;
+          filter:drop-shadow(0 0 16px rgba(196,22,28,.55));
+          animation:flicker 6s infinite, reflet 7s linear infinite; }
+  @keyframes reflet { to { background-position:260% center; } }
+  .card { position:relative; z-index:1; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; width:min(460px, 94vw); margin:auto;
           box-shadow:0 20px 60px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.4); backdrop-filter:blur(4px); }
   .card.wide { width:min(900px, 96vw); }
   h1 { margin:0 0 4px; font-family:Georgia, "Times New Roman", serif; font-size:40px; letter-spacing:3px; text-shadow:0 0 18px rgba(196,22,28,.55); animation:flicker 6s infinite; }
@@ -192,7 +209,7 @@
       <circle cx="32" cy="32" r="3.2" fill="#120909"/>
       <circle cx="35" cy="29" r="1.4" fill="#ffd9d4" opacity="0.8"/>
     </svg>
-    <h1>FRATERNITY</h1>
+    <h1 class="vivant" style="font-size:58px">FRATERNITY</h1>
     <p class="subtitle">Quelqu'un parmi vous n'est pas ce qu'il prétend être.</p>
     <label for="lu">Pseudo ou e-mail</label>
     <input id="lu" autocomplete="username">
@@ -212,13 +229,14 @@
 <section id="lobby" class="screen">
   <div class="card" id="entry">
     <div id="bienvenue" class="bienvenue"></div>
-    <h1 style="font-size:30px">Le seuil</h1>
+    <h1 class="vivant" style="font-size:50px">Le seuil</h1>
     <p class="subtitle">Crée une maison, ou franchis le seuil d'une autre avec son code.</p>
     <div class="row">
       <button id="createBtn">Créer un salon</button>
       <button id="showJoin" class="secondary">Rejoindre</button>
     </div>
     <button id="openWardrobe" class="secondary" style="width:100%">Garde-robe (20 tenues)</button>
+    <button id="retourMenu" class="secondary" style="width:100%;display:none">Retour au menu</button>
     <div id="joinBox" style="display:none">
       <label for="joinCode">Code du salon</label>
       <input id="joinCode" maxlength="6" style="text-transform:uppercase">
@@ -611,6 +629,10 @@ const bg = $('bg'), bgx = bg.getContext('2d');
 function resizeBg() { bg.width = innerWidth; bg.height = innerHeight; }
 resizeBg(); addEventListener('resize', resizeBg);
 const ashes = Array.from({ length: 110 }, () => ({ x: Math.random(), y: Math.random(), s: 0.5 + Math.random() * 1.6, v: 0.00004 + Math.random() * 0.00009, p: Math.random() * 6.28 }));
+// pluie fine, éclairs, lucioles : la vie du menu
+const pluie = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), v: 0.6 + Math.random() * 0.8, l: 10 + Math.random() * 18 }));
+const lucioles = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), ph: Math.random() * 6.28, s: 0.6 + Math.random() * 1.2, r: 3 + Math.random() * 4 }));
+let eclairDebut = -100000, eclairProchain = 3000, eclairTrait = [];
 
 // Branche récursive : le vent (rafales lentes + petites secousses) plie chaque niveau un peu plus
 function limb(x, y, len, ang, depth, t) {
@@ -651,6 +673,49 @@ function drawBg(now) {
     bgx.fillStyle = g; bgx.fillRect(0, y - H * 0.2, W, H * 0.4);
   }
 
+  // pluie fine et inclinée
+  bgx.strokeStyle = 'rgba(170,186,220,0.2)'; bgx.lineWidth = 1; bgx.beginPath();
+  for (const d of pluie) {
+    d.y += d.v * 0.0026; d.x -= d.v * 0.0006;
+    if (d.y > 1.02) { d.y = -0.05; d.x = Math.random() * 1.1; }
+    if (d.x < -0.05) d.x = 1.05;
+    const x = d.x * W, y = d.y * H;
+    bgx.moveTo(x, y); bgx.lineTo(x + d.l * 0.3, y + d.l * 1.4);
+  }
+  bgx.stroke();
+
+  // éclairs : un flash, puis parfois un trait qui descend
+  if (now >= eclairProchain) {
+    eclairDebut = now; eclairProchain = now + 6000 + Math.random() * 9000;
+    eclairTrait = []; let ex = W * (0.2 + Math.random() * 0.6), ey = 0;
+    eclairTrait.push([ex, ey]);
+    for (let i = 0; i < 12; i++) { ex += (Math.random() - 0.5) * W * 0.05; ey += H * 0.07; eclairTrait.push([ex, ey]); }
+  }
+  const dtE = now - eclairDebut;
+  if (dtE < 320) {
+    const fl = (dtE % 80 < 40 ? 1 : 0.45) * (1 - dtE / 320);
+    bgx.fillStyle = 'rgba(205,215,245,' + (0.22 * fl) + ')'; bgx.fillRect(0, 0, W, H);
+    if (dtE < 200 && eclairTrait.length) {
+      bgx.strokeStyle = 'rgba(232,236,255,' + (0.85 * (1 - dtE / 200)) + ')'; bgx.lineWidth = 2;
+      bgx.beginPath(); bgx.moveTo(eclairTrait[0][0], eclairTrait[0][1]);
+      for (const p of eclairTrait) bgx.lineTo(p[0], p[1]);
+      bgx.stroke();
+    }
+  }
+
+  // lucioles qui tournent doucement et clignotent
+  for (const l of lucioles) {
+    l.x += Math.sin(now * 0.0004 + l.ph) * 0.0009;
+    l.y += Math.cos(now * 0.0003 + l.ph) * 0.0006 - 0.00004 * l.s;
+    if (l.y < -0.05) l.y = 1.05; if (l.x < -0.05) l.x = 1.05; if (l.x > 1.05) l.x = -0.05;
+    const x = l.x * W, y = l.y * H;
+    const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(now * 0.0022 * l.s + l.ph));
+    g = bgx.createRadialGradient(x, y, 0, x, y, l.r * 4);
+    g.addColorStop(0, 'rgba(240,214,130,' + (0.6 * a) + ')'); g.addColorStop(1, 'rgba(240,214,130,0)');
+    bgx.fillStyle = g; bgx.fillRect(x - l.r * 4, y - l.r * 4, l.r * 8, l.r * 8);
+    bgx.fillStyle = 'rgba(255,240,190,' + a + ')'; bgx.beginPath(); bgx.arc(x, y, 1.6, 0, Math.PI * 2); bgx.fill();
+  }
+
   // lueur de bougie au pied de l'arbre, qui vacille
   const flick = 0.85 + 0.15 * Math.sin(now * 0.013) * Math.sin(now * 0.0047);
   g = bgx.createRadialGradient(W * 0.5, H * 1.02, 0, W * 0.5, H * 1.02, H * 0.75);
@@ -673,6 +738,42 @@ function drawBg(now) {
   requestAnimationFrame(drawBg);
 }
 requestAnimationFrame(drawBg);
+
+// ═════════ ÉTINCELLES AU CLIC SUR UN BOUTON + PARALLAXE DE LA SOURIS ═════════
+const spCv = document.createElement('canvas');
+spCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+document.body.appendChild(spCv);
+const spx = spCv.getContext('2d');
+function resizeSp() { spCv.width = innerWidth; spCv.height = innerHeight; }
+resizeSp(); addEventListener('resize', resizeSp);
+const etincelles = []; let spActif = false;
+function tickSp() {
+  spx.clearRect(0, 0, spCv.width, spCv.height);
+  for (const s of etincelles) {
+    s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.vx *= 0.97; s.vie -= 0.025;
+    spx.fillStyle = 'rgba(' + s.c + ',' + Math.max(0, s.vie) + ')';
+    spx.beginPath(); spx.arc(s.x, s.y, 2.2 * s.vie + 0.5, 0, Math.PI * 2); spx.fill();
+  }
+  for (let i = etincelles.length - 1; i >= 0; i--) if (etincelles[i].vie <= 0) etincelles.splice(i, 1);
+  if (etincelles.length) requestAnimationFrame(tickSp); else spActif = false;
+}
+addEventListener('pointerdown', e => {
+  if (!e.target.closest || !e.target.closest('button')) return;
+  for (let i = 0; i < 20; i++) {
+    const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 4;
+    etincelles.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, vie: 1,
+      c: Math.random() < 0.5 ? '255,120,80' : '240,205,140' });
+  }
+  if (!spActif) { spActif = true; requestAnimationFrame(tickSp); }
+});
+let souriX = 0, souriY = 0, parX = 0, parY = 0;
+addEventListener('pointermove', e => { souriX = e.clientX / innerWidth - 0.5; souriY = e.clientY / innerHeight - 0.5; });
+function parallaxe() {
+  parX += (souriX - parX) * 0.05; parY += (souriY - parY) * 0.05;
+  bg.style.transform = 'translate(' + (-parX * 24) + 'px,' + (-parY * 16) + 'px) scale(1.04)';
+  requestAnimationFrame(parallaxe);
+}
+requestAnimationFrame(parallaxe);
 
 // ═════════ CONNEXION CAPWORKS ═════════
 addEventListener('pointerdown', () => {
@@ -2395,6 +2496,8 @@ if (LANCEUR) {
   const quitte = document.createElement('button');
   quitte.id = 'quitBtn'; quitte.textContent = 'Quitter le jeu';
   quitte.onclick = () => { if (confirm('Quitter Fraternity ?')) LANCEUR.quitter(); };
+  $('retourMenu').style.display = 'block';
+  $('retourMenu').onclick = () => LANCEUR.quitter();   // retour au menu du lanceur
   document.body.appendChild(quitte);
 }
 
@@ -2508,7 +2611,8 @@ chargerPublics();
 // ═════════ INTRO : les paupières s'ouvrent, l'œil se dilate, tu entres dans le manoir ═════════
 const T_MARCHE = 9400;   // fin de la promenade devant la porte
 const INTRO_FIN = 14400;
-const PORTE = { x: 0, y: 1.2, z: -37.8 };
+const INTRO_VITESSE = 0.78;   // l'intro se déroule un peu plus lentement
+const PORTE = { x: 0, y: 1.6, z: -37.8 };
 const clamp01 = v => Math.min(1, Math.max(0, v));
 // Valeur à l'instant ms, interpolée en douceur entre des repères [temps, valeur]
 const introKeys = (ms, pts) => {
@@ -2526,9 +2630,10 @@ const introKeys = (ms, pts) => {
 function playIntro() {
   const intro = $('intro');
   const q = new URLSearchParams(location.search);
-  if (!intro || q.has('apercu') || q.has('scene')) return;
+  if (!intro || q.has('apercu') || q.has('scene') || q.get('intro') === '0') return;   // option « Lancer l'intro »
   const bande = q.has('bande');
   intro.hidden = false;
+  try { audioInit(); Music.start('menu'); } catch (e) { /* pas de son : l'intro continue */ }
   const cv = $('introCv'), oeil = $('oeil'), iriseG = $('iriseG'), pupille = $('pupille');
   const lidH = $('lidH'), lidB = $('lidB'), fibres = $('fibres');
 
@@ -2551,7 +2656,7 @@ function playIntro() {
   const sc = new THREE.Scene();
   sc.background = new THREE.Color(0x030405);
   sc.fog = new THREE.Fog(0x030405, 2, 20);
-  const cam = new THREE.PerspectiveCamera(SET.fov, 1, 0.05, 60);
+  const cam = new THREE.PerspectiveCamera(SET.fov, 1, 0.05, 140);
   sc.add(new THREE.HemisphereLight(0x3a4358, 0x0a0908, 0.5));
   const L = 44, H = 2.7, ZC = -16;
   const tex = (src, rx, ry) => { const t = src.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.needsUpdate = true; return t; };
@@ -2569,8 +2674,12 @@ function playIntro() {
   // Porte au fond du couloir, sur une charnière à gauche ; une pièce chaude l'attend derrière
   const boisPorte = new THREE.MeshStandardMaterial({ map: tex(TEX.wood, 1, 1), roughness: 0.5 });
   const cadre = new THREE.MeshStandardMaterial({ color: 0x140c08, roughness: 0.8 });
-  const cadreM = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.6, 0.08), cadre);
-  cadreM.position.set(0, 1.3, -37.84); sc.add(cadreM);
+  // Mur du fond du couloir, percé de l'ouverture de la porte (1,3 m de large, 2,3 m de haut)
+  const murFond = (x0, x1, y0, y1) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, 0.12), wallMat);
+    m.position.set((x0 + x1) / 2, (y0 + y1) / 2, -37.9); sc.add(m);
+  };
+  murFond(-2, -0.65, 0, H); murFond(0.65, 2, 0, H); murFond(-0.65, 0.65, 2.3, H);
   const charniere = new THREE.Group();
   charniere.position.set(-0.65, 0, -37.8); sc.add(charniere);
   const porteM = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.3, 0.12), boisPorte);
@@ -2581,19 +2690,18 @@ function playIntro() {
   lueur.position.set(0, 0.03, -37.73); sc.add(lueur);
   const lumierePorte = new THREE.PointLight(0xffb070, 2.4, 10, 1.2);
   lumierePorte.position.set(0, 1.6, -35.2); sc.add(lumierePorte);
-  // Pièce derrière la porte : sol, murs, plafond, lumière chaude
-  const pieceSol = new THREE.Mesh(new THREE.PlaneGeometry(6, 10), floorMat);
-  pieceSol.rotation.x = -Math.PI / 2; pieceSol.position.set(0, 0, -43); sc.add(pieceSol);
-  const pieceToit = new THREE.Mesh(new THREE.PlaneGeometry(6, 10), ceilMat);
-  pieceToit.rotation.x = Math.PI / 2; pieceToit.position.set(0, H, -43); sc.add(pieceToit);
-  const pieceMurG = new THREE.Mesh(new THREE.PlaneGeometry(10, H), wallMat);
-  pieceMurG.rotation.y = Math.PI / 2; pieceMurG.position.set(-3, H / 2, -43); sc.add(pieceMurG);
-  const pieceMurD = new THREE.Mesh(new THREE.PlaneGeometry(10, H), wallMat);
-  pieceMurD.rotation.y = -Math.PI / 2; pieceMurD.position.set(3, H / 2, -43); sc.add(pieceMurD);
-  const pieceFond = new THREE.Mesh(new THREE.PlaneGeometry(6, H), wallMat);
-  pieceFond.position.set(0, H / 2, -48); sc.add(pieceFond);
-  const lumierePiece = new THREE.PointLight(0xffb070, 3, 14, 1.2);
-  lumierePiece.position.set(0, 2.2, -44); sc.add(lumierePiece);
+  // Derrière la porte : la nuit dehors (sol sombre, étoiles, lune) ; pas de pièce
+  sc.background = new THREE.Color(0x05070d);
+  // sol dehors : commence au bout du couloir (pas de chevauchement avec le parquet : plus de scintillement)
+  const solDehors = new THREE.Mesh(new THREE.PlaneGeometry(70, 110), new THREE.MeshStandardMaterial({ color: 0x080a0e, roughness: 1 }));
+  solDehors.rotation.x = -Math.PI / 2; solDehors.position.set(0, 0, -95); sc.add(solDehors);
+  const posEtoiles = [];
+  for (let i = 0; i < 500; i++) posEtoiles.push((Math.random() - 0.5) * 140, 4 + Math.random() * 40, -40 - Math.random() * 95);
+  const geoEtoiles = new THREE.BufferGeometry();
+  geoEtoiles.setAttribute('position', new THREE.Float32BufferAttribute(posEtoiles, 3));
+  sc.add(new THREE.Points(geoEtoiles, new THREE.PointsMaterial({ color: 0xdfe6ff, size: 0.2, sizeAttenuation: true, transparent: true, opacity: 0.9 })));
+  const lune = glowSprite(); lune.scale.set(9, 9, 1); lune.material.color.set(0xbfd0ff); lune.position.set(12, 20, -90); sc.add(lune);
+  const lumiereLune = new THREE.DirectionalLight(0x8fa6d8, 0.5); lumiereLune.position.set(12, 20, -60); sc.add(lumiereLune);
   const bougies = [];
   for (const z of [4, -3, -10, -17, -24, -31]) {
     const l = new THREE.PointLight(0xffb070, 1.3, 9, 1.6);
@@ -2646,13 +2754,13 @@ function playIntro() {
     // Traversée : la caméra avance dans la pièce
     const traverse = introKeys(ms, [[10000, 0], [12800, 1]]);
     const zc = pos.z + (-41 - pos.z) * traverse;
-    const sway = ms < 9000 ? Math.sin(ms / 260) * 0.02 : 0;
+    const sway = 0;   // caméra parfaitement stable : aucun balancement
     cam.position.set(pos.x, pos.y + sway, ms < T_MARCHE ? pos.z : zc);
     const bl = clamp01((ms - 9400) / 1200), b2 = clamp01((ms - 10000) / 800);
     const tx = (vise.x * (1 - bl) + PORTE.x * bl) * (1 - b2) + 0 * b2;
-    const ty = (vise.y * (1 - bl) + PORTE.y * bl) * (1 - b2) + 1.5 * b2;
+    const ty = (vise.y * (1 - bl) + PORTE.y * bl) * (1 - b2) + 1.6 * b2;
     const tz = (vise.z * (1 - bl) + PORTE.z * bl) * (1 - b2) + (-60) * b2;
-    cam.lookAt(tx, ty - 0.05 * (1 - bl), tz);
+    cam.lookAt(tx, ty, tz);
     for (const b of bougies) b.l.intensity = b.base * (0.9 + 0.1 * Math.sin(ms * 0.011 + b.k) * Math.sin(ms * 0.0031));
     if (ms < 13500) rend.render(sc, cam);
     else if (!dehors) {
@@ -2687,7 +2795,7 @@ function playIntro() {
   let el = 0, dernier = null;
   const frame = now => {
     if (fini) return;
-    el += dernier === null ? 0 : Math.min(100, now - dernier);
+    el += dernier === null ? 0 : Math.min(100, now - dernier) * INTRO_VITESSE;
     dernier = now;
     if (el >= INTRO_FIN) { stop(); return; }
     introAt(el);
