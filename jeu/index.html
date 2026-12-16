@@ -53,6 +53,38 @@
   #hud { display:flex; gap:10px; align-items:center; padding:10px 14px; flex-wrap:wrap; background:rgba(10,11,16,.92); border-bottom:1px solid var(--line); }
   #hud .pill { padding:5px 12px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid var(--line); font-size:13px; }
   #roleLbl { border-color:var(--blood) !important; color:var(--blood-hot); }
+  #bulleChat { position:fixed; right:18px; bottom:18px; width:56px; height:56px; border-radius:50%; border:1px solid var(--gold); background:rgba(10,8,12,.88); font-size:24px; cursor:pointer; z-index:40; box-shadow:0 0 18px rgba(0,0,0,.6); }
+  #bulleChat:hover { transform:scale(1.06); }
+  #bulleChat b { position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; border-radius:10px; background:#e0141c; color:#fff; font-size:12px; line-height:20px; text-align:center; padding:0 5px; box-shadow:0 0 10px #e0141c; }
+  #chatPanneau { position:fixed; right:18px; bottom:86px; width:330px; z-index:40; background:rgba(10,8,12,.96); border:1px solid var(--line); border-radius:12px; padding:10px; box-shadow:0 10px 30px rgba(0,0,0,.6); }
+  #chatPanneau #chat { min-height:0; height:240px; }
+  #roue { position:fixed; right:22px; bottom:22px; width:200px; height:200px; z-index:44; }
+  #roue .sat { position:absolute; width:36px; height:36px; margin:-18px 0 0 -18px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#2a1f14,#080605 75%); border:2px solid #7a6030; display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer; box-shadow:0 0 10px rgba(0,0,0,.7); transition:border-color .25s, box-shadow .25s, filter .25s; user-select:none; }
+  #roue .sat.on { border-color:#ffd27a; box-shadow:0 0 18px rgba(255,210,122,.7), inset 0 0 10px rgba(255,210,122,.3); }
+  #roue .sat:hover { filter:brightness(1.3); }
+  #roue .sat b { display:none; }
+  #roue .sat b { position:absolute; top:-6px; right:-6px; font-size:9px; background:#111; color:#ffd27a; border-radius:8px; padding:0 4px; border:1px solid #7a6030; }
+  #roueMoyeu { position:absolute; left:62px; top:62px; width:96px; height:96px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#3d2b18,#0b0705 70%); border:2px solid #c9a24a; box-shadow:0 0 26px rgba(201,162,74,.35), inset 0 0 18px #000; display:flex; align-items:center; justify-content:center; animation:roueRespire 3.2s ease-in-out infinite; }
+  #roueRing { position:absolute; left:62px; top:62px; width:96px; height:96px; border-radius:50%; border:2px solid #ffd27a; opacity:0; pointer-events:none; box-sizing:border-box; }
+  #roueNom { font-family:Georgia,serif; font-size:12px; letter-spacing:1px; color:#f3e7c9; text-align:center; text-shadow:0 0 8px #000; padding:0 10px; }
+  #roueFleche { position:absolute; left:0; top:0; width:22px; height:22px; pointer-events:none; transform-origin:11px 11px; filter:drop-shadow(0 0 6px #ffd27a); }
+  #roueFleche svg { width:22px; height:22px; display:block; }
+  #roueFleche path { fill:#ffd27a; stroke:#000; stroke-width:1; }
+  #roue .etin { position:absolute; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:#ffe7a8; box-shadow:0 0 6px #ffd27a; pointer-events:none; }
+  @keyframes roueRespire { 0%,100% { box-shadow:0 0 22px rgba(201,162,74,.3), inset 0 0 18px #000; } 50% { box-shadow:0 0 38px rgba(201,162,74,.6), inset 0 0 18px #000; } }
+  #viseur { position:fixed; left:50%; top:50%; width:22px; height:22px; transform:translate(-50%,-50%); pointer-events:none; z-index:20; display:none; }
+  #viseur::before, #viseur::after { content:''; position:absolute; background:rgba(255,255,255,.85); box-shadow:0 0 3px #000; }
+  #viseur::before { left:10px; top:0; width:2px; height:22px; }
+  #viseur::after { top:10px; left:0; height:2px; width:22px; }
+  #viseur i { position:absolute; left:8px; top:8px; width:6px; height:6px; border-radius:50%; border:1px solid #e0141c; box-sizing:border-box; }
+  #hotbar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; gap:8px; z-index:30; }
+  #hotbar .slot { width:70px; height:66px; border-radius:12px; border:1px solid var(--line); background:rgba(10,8,12,.78); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; color:var(--text); transition:transform .15s, border-color .15s; }
+  #hotbar .slot:hover { transform:translateY(-3px); border-color:var(--gold); }
+  #hotbar .slot b { font-size:10px; letter-spacing:1px; color:var(--gold); }
+  #hotbar .slot .ico { font-size:22px; line-height:1.1; }
+  #hotbar .slot .n { font-size:11px; color:var(--muted); }
+  .live-bar { margin:0 0 10px; }
+  #revelerBtn { border-color:var(--gold) !important; }
   #statusLbl.dead { color:var(--muted); } #statusLbl.alive { color:var(--ok); }
   #hud .spacer { margin-left:auto; }
   #main { display:flex; flex:1; gap:14px; padding:14px; flex-wrap:wrap; }
@@ -62,7 +94,7 @@
   #stage::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:14px; background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.85) 100%); }
   #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .4s ease-out; z-index:2; }
   #flash.on { opacity:.35; transition:none; }
-  #side { flex:0 0 310px; display:flex; flex-direction:column; gap:12px; }
+  #side { display:none; }  /* touches masquées : voir le bouton « Touches » */
   #actions { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; line-height:1.9; color:var(--muted); }
   kbd { background:#0c0d12; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-family:ui-monospace,monospace; color:var(--text); }
   #chat { flex:1; min-height:200px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; overflow:auto; font-size:14px; }
@@ -74,6 +106,28 @@
   #over .big { font-family:Georgia, serif; font-size:46px; letter-spacing:3px; text-shadow:0 0 22px currentColor; }
   #over .sub { color:var(--muted); margin-top:10px; font-style:italic; }
   #over .btns { display:flex; gap:10px; }
+  button { position:relative; overflow:hidden; }
+  .onde { position:absolute; width:26px; height:26px; border-radius:50%; background:radial-gradient(circle,rgba(255,230,170,.55),rgba(255,230,170,0) 70%); pointer-events:none; }
+  #over { overflow:hidden; position:fixed !important; inset:0 !important; z-index:300 !important; }
+  #over .fin-rayons { position:absolute; left:-60%; top:-60%; width:220%; height:220%; background:repeating-conic-gradient(from 0deg, var(--c) 0 7deg, transparent 7deg 20deg); opacity:.16; animation:finRayons 22s linear infinite; pointer-events:none; }
+  @keyframes finRayons { to { transform:rotate(360deg); } }
+  #over .fin-titre { font-family:Georgia,serif; font-weight:900; font-size:64px; letter-spacing:5px; text-transform:uppercase; text-shadow:0 0 26px var(--c), 0 5px 0 #000; animation:finTampon .75s cubic-bezier(.2,1.4,.4,1) both; position:relative; padding:0 20px; }
+  @keyframes finTampon { 0% { transform:scale(3.2) rotate(-7deg); opacity:0; } 55% { transform:scale(.9) rotate(1.5deg); opacity:1; } 75% { transform:scale(1.04); } 100% { transform:scale(1) rotate(0); } }
+  #over.secoue { animation:finSecousse .5s .6s; }
+  @keyframes finSecousse { 0%,100% { transform:translate(0,0); } 20% { transform:translate(-6px,4px); } 40% { transform:translate(6px,-4px); } 60% { transform:translate(-4px,2px); } 80% { transform:translate(3px,-2px); } }
+  #over .fin-toi { margin-top:14px; font-size:22px; font-weight:700; letter-spacing:1px; position:relative; animation:finApparait .5s .9s both; }
+  #over .fin-toi.win { color:#ffd27a; text-shadow:0 0 16px #ffd27a; }
+  #over .fin-toi.lose { color:#9aa0a6; }
+  @keyframes finApparait { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  #over .fin-roles { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; max-width:820px; position:relative; }
+  #over .fin-carte { width:96px; display:flex; flex-direction:column; align-items:center; gap:4px; animation:finCarte .55s both; }
+  @keyframes finCarte { from { opacity:0; transform:translateY(24px) rotateX(-70deg); } to { opacity:1; transform:none; } }
+  #over .fin-pastille { position:relative; width:54px; height:54px; border-radius:50%; border:2px solid; display:flex; align-items:center; justify-content:center; font-size:26px; background:radial-gradient(circle at 35% 30%,#2a2030,#08060a 75%); box-shadow:0 0 14px rgba(0,0,0,.7); }
+  #over .fin-pastille.mort { filter:grayscale(1); opacity:.55; }
+  #over .fin-pastille i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:34px; color:#e0141c; text-shadow:0 0 6px #000; }
+  #over .fin-carte b { font-size:13px; color:#f3e7c9; max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #over .fin-carte small { font-size:11px; letter-spacing:.5px; }
+  #over .fin-confetti { position:absolute; top:-12px; width:9px; height:13px; border-radius:2px; pointer-events:none; }
   #stage3d { width:100%; height:min(calc(100vh - 150px), 78vw); min-height:460px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#030405; cursor:crosshair; }
   #stage3d canvas { display:block; }
   #stage3d.dead canvas { filter:grayscale(1) brightness(.6); transition:filter .6s; }
@@ -89,7 +143,6 @@
   .objet small { display:block; color:#9a9aa6; font-size:12px; margin-top:3px; line-height:1.35; }
   .objet .qte { margin-left:auto; font-weight:700; color:#ffd58a; white-space:nowrap; font-size:13px; }
   #lockHint { position:absolute; left:50%; bottom:52px; transform:translateX(-50%); font-size:13px; color:var(--muted); background:rgba(0,0,0,.6); padding:5px 10px; border-radius:6px; z-index:3; pointer-events:none; }
-  @media (max-width:860px) { #side { flex:1 1 100%; } }
   #stage3d { touch-action:none; }
   #touch { position:absolute; inset:0; z-index:4; pointer-events:none; }
   #touch > * { pointer-events:auto; touch-action:none; }
@@ -132,7 +185,7 @@
   body.lanceur #entry .row { justify-content:center; gap:14px; }
   body.lanceur #entry #openWardrobe { margin-top:10px; }
   .bienvenue { font-family:Georgia, serif; color:var(--gold, #c9a24a); letter-spacing:2px; font-size:15px; text-transform:uppercase; margin-bottom:6px; }
-  #quitBtn { position:fixed; top:12px; left:12px; z-index:500; padding:7px 12px; border-radius:8px; border:1px solid rgba(201,162,74,.3); background:rgba(10,8,10,.6); color:#cfc6b8; font-size:12px; cursor:pointer; }
+  #quitBtn { position:fixed; bottom:18px; left:18px; top:auto; z-index:500; padding:7px 12px; border-radius:8px; border:1px solid rgba(201,162,74,.3); background:rgba(10,8,10,.6); color:#cfc6b8; font-size:12px; cursor:pointer; }
   #quitBtn:hover { background:#8f1015; color:#fff; border-color:#c4161c; }
   
   .publicBox { width:100%; margin-top:14px; }
@@ -151,6 +204,36 @@
   #introTxt .it2 { font-style:italic; color:#b9ab98; font-size:clamp(14px,2vw,20px); }
   .flash { position:absolute; inset:0; z-index:9; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center, #fff6e0 0%, #f0c890 55%, #8a5a30 100%); }
   #introPasse { position:absolute; right:20px; bottom:20px; z-index:6; background:rgba(0,0,0,.45); color:#cbbda6; border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:13px; width:auto; }
+  /* révélation du rôle (mode Live désactivé) */
+  /* mode discret (F11) : tout l'écran de jeu est caché, seule la scène 3D reste */
+  body.cache #game #hud, body.cache #game #hotbar, body.cache #game #roue, body.cache #game #bulleChat, body.cache #game #chatPanneau, body.cache #game #sac, body.cache #game #quitBtn, body.cache #game #tbWrap, body.cache #game #viseur, body.cache #game #banner, body.cache #game #mapLbl, body.cache #game .pill, body.cache #game #side, body.cache #game #stage > div:not(#stage3d) { display:none !important; }
+  body.cache #quitBtn, body.cache .frQuit { display:none !important; }
+  body.cache #stage3d { border:0 !important; height:100vh !important; min-height:0 !important; border-radius:0 !important; }
+  body.cache #game #stage { flex:1 1 100%; }
+  body.rev-actif #game * { visibility:hidden !important; }
+  body.rev-actif #stage3d, body.rev-actif #stage3d * { visibility:visible !important; }
+  body.rev-actif #quitBtn, body.rev-actif #bulleChat, body.rev-actif #hotbar, body.rev-actif #chatPanneau, body.rev-actif #viseur { visibility:hidden !important; }
+  #stage3d.entree canvas { animation:entreeScene 1.6s ease-out; }
+  @keyframes entreeScene { 0% { filter:brightness(.2) blur(3px); } 40% { filter:brightness(1.3) saturate(1.2); } 100% { filter:none; } }
+  .kf { position:fixed; top:70px; right:20px; z-index:650; padding:9px 14px; border-radius:10px; background:linear-gradient(90deg, rgba(120,8,12,.92), rgba(20,8,10,.92)); border:1px solid #c4161c; color:#fff1e6; font-family:Georgia,serif; font-size:15px; box-shadow:0 0 18px rgba(196,22,28,.45); pointer-events:none; }
+  .kf b { color:#ffd27a; }
+  button { transition:transform .15s ease, box-shadow .2s ease, filter .2s; }
+  button:hover:not(:disabled) { transform:translateY(-1px) scale(1.03); box-shadow:0 0 14px rgba(201,162,74,.4); }
+  button:active:not(:disabled) { transform:scale(.97); }
+  #revVoile { position:fixed; inset:0; background:#000; z-index:580; opacity:1; transition:opacity 1.2s ease; pointer-events:none; }
+  #roleBanner .sous { font-size:18px; color:#d8d0c2; margin-top:16px; text-shadow:0 2px 10px #000; }
+  #roleBanner { position:fixed; left:0; right:0; top:5%; text-align:center; pointer-events:none; z-index:600; opacity:0; transform:scale(.8); transition:opacity .4s, transform .5s cubic-bezier(.2,1.4,.4,1); }
+  #roleBanner.on { opacity:1; transform:scale(1); }
+  #roleBanner .petit { font-size:14px; letter-spacing:6px; text-transform:uppercase; color:#cfc6b8; text-shadow:0 2px 10px #000; }
+  #roleBanner .gros { font-family:Georgia,serif; font-size:76px; font-weight:700; letter-spacing:4px; text-shadow:0 0 30px currentColor, 0 4px 20px #000; }
+  /* sac : cartes plus lisibles */
+  #sac { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  #sac > h3, #sac > .live-bar { grid-column:1 / -1; }
+  #sac .objet { display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px; border:1px solid var(--line);
+    background:linear-gradient(160deg, rgba(30,24,30,.9), rgba(12,10,14,.9)); transition:transform .15s, border-color .15s; }
+  #sac .objet:hover { transform:translateY(-2px); border-color:var(--gold); }
+  #sac .objet .ico { font-size:28px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(255,255,255,.04); }
+  #sac .objet small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
 </style>
 </head>
 <body>
@@ -275,6 +358,7 @@
         <label for="keysSel">Clés des cabines</label>
         <select id="keysSel"><option value="on">Oui : chacun a la clé de sa cabine</option><option value="off">Non : toutes les portes sont ouvertes</option></select>
         <p id="hostNote" class="muted"></p>
+        <div id="botsBox" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="muted" style="align-self:center">Test (admin) :</span><button id="botsAjout" class="secondary small">+ 3 bots</button><button id="botsRetrait" class="secondary small">Retirer les bots</button></div>
         <button id="startBtn">Éteindre les lumières</button>
       </div>
         <div><label for="publicOn">Salon public (visible dans la liste)</label><input type="checkbox" id="publicOn" style="width:auto"></div>
@@ -285,6 +369,30 @@
 
 <!-- ═════════ Partie ═════════ -->
 <section id="game" class="screen">
+  <button id="bulleChat" title="Discuter"><span>💬</span><b id="bulleNb" style="display:none">1</b></button>
+  <div id="chatPanneau" style="display:none">
+    <div id="chat"></div>
+    <div class="row">
+      <input id="chatIn" placeholder="Parler…" maxlength="300">
+      <button id="chatBtn" class="secondary" style="flex:0 0 auto">Dire</button>
+    </div>
+  </div>
+  <div id="viseur"><i></i></div>
+  <div id="roue" aria-label="Roue d'actions">
+    <div id="roueRing"></div>
+    <div id="roueFleche"><svg viewBox="0 0 22 22"><path d="M3 3 L19 11 L3 19 Z"/></svg></div>
+    <div id="roueMoyeu"><span id="roueNom"></span></div>
+    <div class="sat" data-i="0"><span class="ico"></span><b>1</b></div>
+    <div class="sat" data-i="1"><span class="ico"></span><b>2</b></div>
+    <div class="sat" data-i="2"><span class="ico"></span><b>3</b></div>
+    <div class="sat" data-i="3"><span class="ico"></span><b>4</b></div>
+  </div>
+  <div id="hotbar">
+    <div class="slot" id="hbTirBtn"><b>1</b><span class="ico">🔫</span><span class="n" id="hbTir">0</span></div>
+    <div class="slot" id="hbCouteauBtn"><b>2</b><span class="ico">🔪</span><span class="n" id="hbCouteau">0</span></div>
+    <div class="slot" id="hbEtrangleBtn"><b>3</b><span class="ico">🪢</span><span class="n">Étrangler</span></div>
+    <div class="slot" id="hbSacBtn"><b>4</b><span class="ico">🎒</span><span class="n">Sac</span></div>
+  </div>
   <div id="hud">
     <span class="pill" id="roleLbl">Rôle : ?</span>
     <span class="pill" id="bulletLbl">Balles : 0</span>
@@ -341,11 +449,6 @@
         <kbd>Espace</kbd> tirer (Innocent, Détective, Cobaye)<br>
         <kbd>G</kbd> donner une balle (joueur proche)<br>
         <kbd>M</kbd> couper le son
-      </div>
-      <div id="chat"></div>
-      <div class="row">
-        <input id="chatIn" placeholder="Parler…" maxlength="300">
-        <button id="chatBtn" class="secondary" style="flex:0 0 auto">Dire</button>
       </div>
     </div>
   </div>
@@ -559,8 +662,19 @@ const Music = {
   },
 };
 
+// Petits sons "naturels" : bruit filtré + variations de hauteur, pas de bip pur
+const alea = (a, b) => a + Math.random() * (b - a);
+const sfxExtra = {
+  pas() { noiseHit(0.11, 0.28, 'bandpass', alea(380, 620), 0, 1.2); noiseHit(0.05, 0.12, 'highpass', 1800); },
+  porte() { noiseHit(0.9, 0.22, 'bandpass', 700, 0, 2); tone(190, 0.9, 'sawtooth', 0.035, 0, 95); noiseHit(0.08, 0.3, 'lowpass', 300, 0.85); },
+  thud() { noiseHit(0.45, 0.75, 'lowpass', alea(130, 180)); tone(alea(60, 75), 0.35, 'sine', 0.4, 0, 32); noiseHit(0.05, 0.25, 'highpass', 900); },
+  clic() { noiseHit(0.035, 0.22, 'highpass', alea(2600, 3400)); },
+  souffle() { noiseHit(0.5, 0.06, 'bandpass', alea(1100, 1500), 0, 0.8); },
+  tic() { noiseHit(0.02, 0.25, 'bandpass', alea(1500, 2200), 0, 4); },
+};
 const sfx = {
-  pistol(vol) { noiseHit(0.45, 0.9 * vol, 'lowpass', 2600); tone(95, 0.35, 'sine', 0.6 * vol, 0, 40); },
+  ...sfxExtra,
+  pistol(vol) { noiseHit(0.7, 1.6 * vol, 'lowpass', 3200); noiseHit(0.25, 1.1 * vol, 'highpass', 1200); tone(80, 0.5, 'sine', 1.0 * vol, 0, 30); tone(160, 0.15, 'square', 0.25 * vol, 0, 60); },
   strangle(vol) {
     for (let i = 0; i < 5; i++) noiseHit(1.3, 0.22 * vol, 'bandpass', 320 + i * 35, i * 2.1, 3);
     tone(180, 0.8, 'sawtooth', 0.05 * vol, 9.4, 90);
@@ -592,6 +706,7 @@ let mapInfo = { w: 40, h: 40, walls: [] }, lobbyInfo = null;
 let doorMeshes = [], myKeyArg = null, deadAnnounced = false, keyAnnounced = false;
 let noises = [], particles = [], strangleStart = null;
 let myPos = { x: 5, y: 5, z: 0 };
+let posInitialisee = false;   // vrai une fois la position de départ du serveur reçue
 const keys = new Set();
 
 const $ = id => document.getElementById(id);
@@ -756,6 +871,14 @@ async function poll() {
 }
 
 function applyState(d) {
+  // position de départ : on prend celle du serveur (sinon le joueur reste sur (5,5), souvent dans un mur, et ne bouge plus)
+  if (d.phase === 'lobby') posInitialisee = false;
+  if (d.phase === 'playing' && !posInitialisee && Array.isArray(d.players)) {
+    const moi = d.players.find(p => p.id === meName());
+    if (moi && moi.pos && Number.isFinite(moi.pos.x) && Number.isFinite(moi.pos.y)) {
+      myPos.x = moi.pos.x; myPos.y = moi.pos.y; posInitialisee = true;
+    }
+  }
   for (const c of d.chat || []) { if (c.id && c.id <= chatSince) continue; addChat(c.from, c.text); }
   chatSince = d.chatSince ?? chatSince;
   mapInfo = d.map || mapInfo;
@@ -774,14 +897,16 @@ function applyState(d) {
     renderLobby(d);
     return;
   }
-  if (!gameStarted) { gameStarted = true; deadAnnounced = false; keyAnnounced = false; show('game'); sfx.start(); addSys('La maison s\'éteint. Quelqu\'un ment.'); }
+  if (!gameStarted) { gameStarted = true; deadAnnounced = false; keyAnnounced = false; show('game'); sfx.start(); if (!LIVE) revelationEnAttente = true; addSys('La maison s\'éteint. Quelqu\'un ment.'); }
   if (d.bodies.length > lastBodyCount) {
     sfx.signal();
     for (const b of d.bodies.slice(lastBodyCount)) spawnBlood(b.at);
     addSys('Un corps a été trouvé.');
   }
   lastBodyCount = d.bodies.length;
+  const balleAvant = me ? me.bullets : null;
   me = d.you; players = d.players; bodies = d.bodies; over = d.over;
+  if (me && balleAvant != null && me.bullets > balleAvant) jouerSon('chargeur', 0.7);
   if (me && me.id) myName = me.id; // le pseudo vient du serveur, pas du jeton
   // clé : sans clés, toutes les portes s'ouvrent ; sinon seule la porte de ta cabine
   myKeyArg = d.settings && d.settings.keysOn === false ? true : ((me && me.cabin) || null);
@@ -797,12 +922,16 @@ function applyState(d) {
   syncActors();
   syncBodies();
   syncItems(d.items);
+  for (const p of d.players || []) {
+    if (vivantsVus.get(p.id) === true && p.alive === false && p.pos) { sangA(p.pos.x, p.pos.y); filMort(p.id); }
+    vivantsVus.set(p.id, p.alive);
+  }
   updateHud();
   for (const e of d.events || []) {
     const dist = Math.hypot(e.at.x - myPos.x, e.at.y - myPos.y);
     const radius = e.kind === 'pistol' ? 60 : 12;
     const vol = Math.max(0.15, 1 - dist / radius);
-    if (e.kind === 'pistol') { sfx.pistol(vol); shake(); dernierTir = { x: e.at.x, y: e.at.y, t: performance.now() }; }
+    if (e.kind === 'pistol') { if (performance.now() - dernierCoupMoi > 800) sfx.pistol(vol); shake(); dernierTir = { x: e.at.x, y: e.at.y, t: performance.now() }; }
     if (e.kind === 'strangle') sfx.strangle(vol);
     noises.push({ at: e.at, kind: e.kind, t: performance.now() });
   }
@@ -827,6 +956,7 @@ function renderLobby(d) {
   $('killers').value = d.settings.killers;
   $('detectives').value = d.settings.detectives;
   $('startBtn').style.display = host ? 'inline-block' : 'none';
+  $('botsBox').style.display = (host && estAdmin()) ? 'flex' : 'none';
   $('hostNote').textContent = host ? 'Tu es l\'hôte : tu peux tout régler.' : 'Seul l\'hôte règle la partie.';
   $('bulletsSel').value = String(d.settings.startBullets);
   $('signalSel').value = String(d.settings.signalSeconds);
@@ -862,6 +992,13 @@ const sendSettings = () => {
 };
 for (const id of ['killers', 'detectives', 'mapSel', 'cooldown', 'bulletsSel', 'signalSel', 'keysSel', 'publicOn', 'modeSel']) $(id).onchange = sendSettings;
 $('startBtn').onclick = () => api('start', { code: roomCode }).catch(e => $('lobbyErr').textContent = e.message);
+// Bots de test : seulement si le compte est admin (le serveur vérifie de toute façon)
+function estAdmin() {
+  try { const t = sessionStorage.getItem('fr_token'); return !!t && JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).admin === true; }
+  catch (e) { return false; }
+}
+$('botsAjout').onclick = () => api('bots', { code: roomCode, action: 'ajouter', nombre: 3 }).catch(e => $('lobbyErr').textContent = e.message);
+$('botsRetrait').onclick = () => api('bots', { code: roomCode, action: 'retirer' }).catch(e => $('lobbyErr').textContent = e.message);
 $('leaveBtn').onclick = () => leaveRoom();
 $('quitGame').onclick = () => leaveRoom();
 
@@ -875,6 +1012,8 @@ async function leaveRoom() {
 function updateSac() {
   const el = $('sac');
   if (!el || el.style.display === 'none' || !me) return;
+  if (!el.dataset.live) { el.dataset.live = '1'; el.addEventListener('click', e => { if (e.target.id === 'revelerBtn') reveler(); if (e.target.dataset && e.target.dataset.objet4) { localStorage.setItem('fr_objet4', e.target.dataset.objet4); roueRafraichir(); updateSac(); } }); }
+  const cache = LIVE && !roleVisible();
   const objets = [
     { ico: '🔫', nom: 'Pistolet', qte: (me.bullets ?? 0) + ' balle' + ((me.bullets ?? 0) > 1 ? 's' : ''), desc: 'Bruyant de loin, peut rater. Espace ou clic pour tirer.' },
     { ico: '🔪', nom: 'Couteau', qte: (me.knifeLeft ?? 0) + ' usage' + ((me.knifeLeft ?? 0) > 1 ? 's' : ''), desc: 'Silencieux, à usage unique. K pour frapper.' },
@@ -883,7 +1022,8 @@ function updateSac() {
     ...(me.vest > 0 ? [{ ico: '🦺', nom: 'Gilet pare-balles', qte: me.vest + ' tir' + (me.vest > 1 ? 's' : '') + ' absorbé' + (me.vest > 1 ? 's' : ''), desc: 'Absorbe un tir sans mourir, puis disparaît.' }] : []),
     { ico: '🎭', nom: 'Rôle', qte: me.mode === 'dernier' ? 'Combattant' : (ROLE_NAMES[me.role] || '?'), desc: me.mode === 'dernier' ? 'Pas de Tueur dans ce mode : tire et survis.' : me.role === 'killer' ? 'Tu tues à l\'étranglement (E ou clic) : il faut rester à portée 10 s.' : 'Trouve les Tueurs avant qu\'ils ne te trouvent.' },
   ];
-  el.innerHTML = '<h3>Sac</h3>' + objets.map(o =>
+  const o4 = roueObjet4();
+  el.innerHTML = '<h3>Sac</h3>' + '<div class="objet"><div class="ico">🎡</div><div><b>Objet de la roue (4)</b><small>Choisis ce que le rond 4 fait. Clic gauche pour l\'utiliser.</small></div><span class="qte">' + Object.keys(OBJET4_INFO).map(k => '<button class="secondary small" data-objet4="' + k + '" style="' + (k === o4 ? 'border-color:#ffd27a;color:#ffd27a' : '') + '">' + OBJET4_INFO[k][1].split(' ')[0] + '</button>').join(' ') + '</span></div>' + (LIVE ? '<div class="live-bar"><button class="secondary small" id="revelerBtn">' + (roleVisible() ? 'Révélé (encore un instant)' : 'Révéler 3 s') + '</button></div>' : '') + objets.map(o =>
     '<div class="objet"><div class="ico">' + o.ico + '</div><div><b>' + escapeHtml(o.nom) + '</b><small>' + escapeHtml(o.desc) + '</small></div><span class="qte">' + escapeHtml(o.qte) + '</span></div>'
   ).join('');
 }
@@ -909,9 +1049,15 @@ function updateHud() {
   dernierVivant = me.alive;
   dernierGilet = me.vest ?? 0;
   updateSac();
-  $('roleLbl').textContent = 'Rôle : ' + (ROLE_NAMES[me.role] || '?');
-  $('bulletLbl').textContent = 'Balles : ' + (me.bullets ?? 0);
+  const montre = roleVisible();
+  $('roleLbl').textContent = montre ? 'Rôle : ' + (ROLE_NAMES[me.role] || '?') : 'Rôle : caché';
+  $('bulletLbl').textContent = LIVE && !montre ? 'Armes : cachées' : 'Balles : ' + (me.bullets ?? 0);
+  $('knifeLbl').style.display = LIVE && !montre ? 'none' : '';
   $('knifeLbl').textContent = 'Couteau : ' + (me.knifeLeft ?? 0);
+  const cache = LIVE && !montre;
+  $('viseur').style.display = (me.alive && !over && (me.role !== 'killer' || me.mode === 'dernier')) ? 'block' : 'none';
+  $('hbTir').textContent = cache ? '•••' : (me.bullets ?? 0);
+  $('hbCouteau').textContent = cache ? '•••' : (me.knifeLeft ?? 0);
   const s = $('statusLbl');
   s.textContent = me.alive ? 'Vivant' : 'Spectateur';
   s.className = 'pill ' + (me.alive ? 'alive' : 'dead');
@@ -923,20 +1069,50 @@ function showOver(over) {
   const killersWon = winner === 'killers';
   const dernier = winner === 'dernier';
   const temps = over.reason === 'temps';
-  const titre = dernier ? 'Dernier debout' : killersWon ? 'Les Tueurs l\'emportent' : temps ? 'Les survivants tiennent bon' : 'La vérité éclate';
+  const titre = dernier ? 'Dernier debout' : killersWon ? 'Les Tueurs l\'emportent' : temps ? 'Les survivants tiennent' : 'Les innocents gagnent';
   const sous = dernier ? (over.id === meName() ? 'Tu es le dernier debout !' : over.id + ' reste debout.')
     : killersWon ? 'Il n\'en restait plus qu\'un.' : temps ? 'Le temps est écoulé : les Tueurs n\'ont pas tout gagné.' : 'Tous les Tueurs ont été démasqués.';
+  // gagné pour TOI ?
+  const estTueur = !!(me && me.role === 'killer');
+  const gagne = dernier ? over.id === meName() : killersWon ? estTueur : !estTueur;
+  const couleur = dernier ? '#ffd27a' : killersWon ? '#ff3b3b' : '#7fd8ff';
+  const EMO = { innocent: '🙂', detective: '🔎', killer: '🔪', guinea_pig: '🧪' };
+  const cartes = (players || []).map((p, i) => {
+    const cc = (ROLES_REV[p.role] || {}).couleur || '#ccc';
+    return '<div class="fin-carte" style="animation-delay:' + (1.1 + i * 0.13) + 's"><div class="fin-pastille' + (p.alive ? '' : ' mort') + '" style="border-color:' + cc + '">' + (EMO[p.role] || '❔') + (p.alive ? '' : '<i>✖</i>') + '</div><b>' + escapeHtml(p.id) + '</b><small style="color:' + cc + '">' + (ROLE_NAMES[p.role] || '?') + '</small></div>';
+  }).join('');
   const host = lobbyInfo && lobbyInfo.host === meName();
-  const couleur = killersWon ? 'var(--blood-hot)' : 'var(--ice)';
-  el.innerHTML = '<div class="big" style="color:' + couleur + '">' + titre + '</div>'
+  el.style.setProperty('--c', couleur);
+  el.innerHTML = '<div class="fin-rayons" style="--c:' + couleur + '"></div>'
+    + '<div class="fin-titre" style="color:' + couleur + ';--c:' + couleur + '">' + titre + '</div>'
     + '<div class="sub">' + escapeHtml(sous) + '</div>'
-    + '<div class="btns" style="margin-top:22px">'
+    + '<div class="fin-toi ' + (gagne ? 'win' : 'lose') + '">' + (gagne ? '🏆 Tu as gagné !' : '💀 Tu as perdu') + '</div>'
+    + '<div class="fin-roles">' + cartes + '</div>'
+    + '<div class="btns" style="margin-top:20px">'
     + (host ? '<button id="againBtn">Relancer la partie</button>' : '<span class="muted">En attente de l\'hôte…</span>')
     + '<button id="exitBtn" class="secondary">Quitter</button></div>';
   el.style.display = 'flex';
-  if (!el.dataset.played) { el.dataset.played = '1'; killersWon ? sfx.defeat() : sfx.victory(); }
+  el.classList.remove('secoue'); void el.offsetWidth; el.classList.add('secoue');
+  if (!el.dataset.played) {
+    el.dataset.played = '1';
+    killersWon ? sfx.defeat() : sfx.victory();
+    // confettis pour les gagnants, avec un petit son en plus
+    if (gagne) confettis(el, [couleur, '#ffd27a', '#ffffff', '#c9a24a'], 70);
+    else confettis(el, ['#5a1518', '#3a3a3a'], 25);
+  }
   if ($('againBtn')) $('againBtn').onclick = () => api('reset', { code: roomCode }).catch(e => banner(e.message));
   $('exitBtn').onclick = () => leaveRoom();
+}
+function confettis(parent, couleurs, n) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('span');
+    c.className = 'fin-confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = couleurs[i % couleurs.length];
+    parent.appendChild(c);
+    const dur = 2600 + Math.random() * 2200, dx = (Math.random() - .5) * 220;
+    c.animate([{ transform:'translate(0,0) rotate(0deg)', opacity:1 }, { transform:'translate(' + dx + 'px,' + (parent.clientHeight + 40) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)', opacity:.9 }], { duration:dur, delay:Math.random() * 1100, easing:'cubic-bezier(.3,.1,.6,1)', fill:'forwards' }).onfinish = () => c.remove();
+  }
 }
 
 function flash() { const f = $('flash'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 60); }
@@ -953,13 +1129,21 @@ function banner(text) {
   clearTimeout(banner.t);
   banner.t = setTimeout(() => (b.style.display = 'none'), 2600);
 }
+let chatNonLus = 0;
 function addChat(from, text) {
   const d = document.createElement('div');
   d.className = 'line';
   d.innerHTML = '<span class="from">' + escapeHtml(from) + '</span> : ' + escapeHtml(text);
   $('chat').appendChild(d);
   $('chat').scrollTop = $('chat').scrollHeight;
+  if (from !== meName()) jouerSon('notification', 0.5);
+  if ($('chatPanneau').style.display === 'none' && from !== meName()) { chatNonLus++; $('bulleNb').style.display = 'block'; $('bulleNb').textContent = chatNonLus; }
 }
+$('bulleChat').onclick = () => {
+  const ouvert = $('chatPanneau').style.display !== 'none';
+  $('chatPanneau').style.display = ouvert ? 'none' : 'block';
+  if (!ouvert) { chatNonLus = 0; $('bulleNb').style.display = 'none'; $('chat').scrollTop = $('chat').scrollHeight; $('chatIn').focus(); }
+};
 function addSys(text) {
   const d = document.createElement('div');
   d.className = 'line sys'; d.textContent = text;
@@ -1004,6 +1188,228 @@ const std = (color, rough = 0.7, metal = 0) => new THREE.MeshStandardMaterial({ 
 const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 const FLICKER = [];
 
+// ── Arme en première personne : pistolet et couteau tenus en bas à droite, flash et trace de balle ──
+let vm = null;
+function buildViewmodel() {
+  const root = new THREE.Group();
+  root.position.set(0.24, -0.23, -0.42);
+  const acier = new THREE.MeshStandardMaterial({ color: 0x23262d, roughness: 0.35, metalness: 0.75 });
+  const noir = new THREE.MeshStandardMaterial({ color: 0x111215, roughness: 0.5, metalness: 0.6 });
+  const bois = new THREE.MeshStandardMaterial({ color: 0x2b1b10, roughness: 0.8 });
+  const lame = new THREE.MeshStandardMaterial({ color: 0xb9bec8, roughness: 0.25, metalness: 0.9 });
+  // pistolet
+  const gun = new THREE.Group();
+  const culasse = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.22), acier); culasse.position.set(0, 0.01, -0.06);
+  const canon = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.06, 10), noir); canon.rotation.x = Math.PI / 2; canon.position.set(0, 0.015, -0.2);
+  const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.11, 0.05), noir); poignee.position.set(0, -0.06, 0.03); poignee.rotation.x = -0.25;
+  const pontet = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.07), noir); pontet.position.set(0, -0.02, 0.0);
+  gun.add(culasse, canon, poignee, pontet);
+  // couteau
+  const knife = new THREE.Group();
+  const manche = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.035, 0.11), bois); manche.position.set(0, 0, 0.02);
+  const lame1 = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.045, 0.18), lame); lame1.position.set(0, 0.0, -0.13);
+  knife.add(manche, lame1);
+  knife.position.set(0.02, -0.02, 0); knife.rotation.set(-0.5, 0.2, 0.1); knife.visible = false;
+  // flash de bouche
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const cx = c.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(0.35, 'rgba(255,170,70,.8)'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+  const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  flash.scale.set(0.13, 0.13, 0.13); flash.position.set(0, 0.015, -0.24); flash.visible = false;
+  gun.add(flash);
+  root.add(gun, knife);
+  return { root, gun, knife, flash, kick: 0, slash: 0, flashT: 0 };
+}
+// recul et flash au tir ; coup de couteau quand on frappe
+function vmTir(tg) {
+  if (!vm) return;
+  vm.kick = 1; vm.flashT = performance.now() + 70; sfx.pistol(1); dernierCoupMoi = performance.now();
+  if (tg && camera) {
+    const a = new THREE.Vector3(), b = new THREE.Vector3(tg.pos.x, 1.1, tg.pos.y);
+    camera.getWorldPosition(a);
+    const geo = new THREE.BufferGeometry().setFromPoints([a, b]);
+    const trace = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffe3a6, transparent: true, opacity: 0.85 }));
+    scene.add(trace);
+    setTimeout(() => { scene.remove(trace); geo.dispose(); }, 140);
+  }
+}
+function vmCouteau() { if (vm) vm.slash = 1; }
+// sang : une gerbe de gouttes qui retombent, puis une flaque au sol
+const gouttes = [];
+function sangA(x, z) {
+  if (!scene) return;
+  const mat = new THREE.MeshBasicMaterial({ color: 0x8a0a0a });
+  for (let i = 0; i < 16; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.018 + Math.random() * 0.018, 6, 6), mat);
+    m.position.set(x, 0.9 + Math.random() * 0.4, z);
+    const a = Math.random() * Math.PI * 2, v = 0.6 + Math.random() * 1.2;
+    scene.add(m); gouttes.push({ m, vx: Math.cos(a) * v, vy: 1.2 + Math.random() * 1.4, vz: Math.sin(a) * v, vie: 0 });
+  }
+  const flaque = new THREE.Mesh(new THREE.CircleGeometry(0.45, 18), new THREE.MeshBasicMaterial({ color: 0x5c0707, transparent: true, opacity: 0.85, depthWrite: false }));
+  flaque.rotation.x = -Math.PI / 2; flaque.position.set(x, 0.012, z);
+  scene.add(flaque);
+  setTimeout(() => { scene.remove(flaque); flaque.geometry.dispose(); }, 25000);
+}
+function gouttesUpdate(dt) {
+  for (let i = gouttes.length - 1; i >= 0; i--) {
+    const g = gouttes[i];
+    g.vie += dt; g.vy -= 6 * dt;
+    g.m.position.x += g.vx * dt; g.m.position.y = Math.max(0.01, g.m.position.y + g.vy * dt); g.m.position.z += g.vz * dt;
+    if (g.m.position.y <= 0.01 || g.vie > 3) { scene.remove(g.m); gouttes.splice(i, 1); }
+  }
+}
+function vmUpdate(now, dt) {
+  if (!vm) return;
+  vm.kick = Math.max(0, vm.kick - dt * 9);
+  vm.gun.position.set(0, vm.kick * 0.012, vm.kick * 0.05);
+  vm.gun.rotation.x = -vm.kick * 0.28;
+  vm.slash = Math.max(0, vm.slash - dt * 2.6);
+  const coup = vm.slash > 0;
+  vm.knife.visible = coup;
+  vm.gun.visible = !coup;
+  if (coup) {                                          // le couteau fait un arc de gauche à droite
+    const t = 1 - vm.slash;
+    vm.knife.rotation.set(-0.5 + Math.sin(t * Math.PI) * 0.6, 0.2 - t * 1.1, 0.1 + Math.sin(t * Math.PI) * 0.4);
+  }
+  vm.flash.visible = now < vm.flashT;
+  vm.flash.material.opacity = 0.9 + 0.1 * Math.sin(now / 15);
+}
+
+// ── Révélation du rôle (mode Live désactivé) : un personnage surgit face caméra, puis le rôle s'affiche ──
+let revelationEnAttente = false, revelation = null, dernierCoupMoi = 0, revScene = null, revCam = null;
+// sang : quand un joueur passe de vivant à mort, le sang est posé à sa position
+const vivantsVus = new Map();
+// fil des éliminations : une petite carte qui glisse en haut à droite
+function filMort(nom) {
+  const k = document.createElement('div');
+  k.className = 'kf';
+  k.innerHTML = '<b>💀</b> ' + escapeHtml(nom) + ' est tombé';
+  document.body.appendChild(k);
+  k.animate([{ transform:'translateX(120%)', opacity:0 }, { transform:'translateX(-6%)', opacity:1, offset:.15 }, { transform:'translateX(0)', opacity:1, offset:.8 }, { transform:'translateX(20%)', opacity:0 }], { duration:3800, easing:'ease-out' }).onfinish = () => k.remove();
+  if (AC && soundOn) { tone(180, 0.5, 'sawtooth', 0.12, 0, 60); sfx.thud(); }
+}
+const ROLES_REV = {
+  innocent: { couleur: '#e8f1ff', phrase: "Trouve le tueur avant qu'il ne te trouve.", son: 1 },
+  detective: { couleur: '#7fb8ff', phrase: 'Démasque le tueur. Ton gilet te protège une fois.', son: 1.25 },
+  killer: { couleur: '#ff3b3b', phrase: 'Personne ne doit savoir qui tu es.', son: 0.6 },
+  guinea_pig: { couleur: '#ffd27a', phrase: 'Gagne avec les innocents. Ton corps brillera après ta mort.', son: 1.5 },
+  dernier: { couleur: '#e8f1ff', phrase: 'Pas de tueur : tire et survis.', son: 1 },
+};
+function sonRevelation(k = 1) {
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(90 * k, t); o.frequency.exponentialRampToValueAtTime(40 * k, t + 0.5);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+  o.connect(g); g.connect(master || AC.destination); o.start(t); o.stop(t + 0.95);
+  const o2 = AC.createOscillator(), g2 = AC.createGain();
+  o2.type = 'triangle'; o2.frequency.setValueAtTime(330 * k, t + 0.1); o2.frequency.setValueAtTime(440 * k, t + 0.25);
+  g2.gain.setValueAtTime(0.0001, t + 0.1); g2.gain.exponentialRampToValueAtTime(0.3, t + 0.15); g2.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+  o2.connect(g2); g2.connect(master || AC.destination); o2.start(t + 0.1); o2.stop(t + 1.7);
+}
+// Séquence : fond noir → personnage petit au centre → élan soudain + son → rôle affiché → fondu vers le jeu
+function lancerRevelation() {
+  if (!scene || !camera || !me || !me.role) return;
+  if (document.body.classList.contains('cache')) return;   // mode discret : pas de révélation à l'écran
+  // scène à part : fond noir pur, rien du jeu autour
+  revScene = new THREE.Scene();
+  revScene.background = new THREE.Color(0x000000);
+  revScene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 0.9));
+  const key = new THREE.DirectionalLight(0xffe0b0, 1.6); key.position.set(1.5, 3, 2); revScene.add(key);
+  revCam = new THREE.PerspectiveCamera(60, camera.aspect, 0.05, 60);
+  revCam.position.set(0, 0.9, 0); revCam.lookAt(0, 0.9, -7);
+  document.body.classList.add('rev-actif');   // on cache l'interface pendant la révélation
+  const fig = makeAvatar('', 'rev', me.skin || 'classique');   // sans pseudo au-dessus de la tête
+  fig.position.set(0, 0, -7);
+  fig.rotation.y = Math.PI;                                    // face au joueur
+  revScene.add(fig);
+  let voile = $('revVoile');
+  if (!voile) { voile = document.createElement('div'); voile.id = 'revVoile'; document.body.appendChild(voile); }
+  voile.style.opacity = '1';
+  const ban = $('roleBanner') || (() => { const d = document.createElement('div'); d.id = 'roleBanner'; document.body.appendChild(d); return d; })();
+  const r = ROLES_REV[me.mode === 'dernier' ? 'dernier' : me.role] || ROLES_REV.innocent;
+  const nom = me.mode === 'dernier' ? 'Combattant' : (ROLE_NAMES[me.role] || '?');
+  ban.innerHTML = '<div class="petit">Ton rôle</div><div class="gros" style="color:' + r.couleur + '">' + nom + '</div><div class="sous">' + r.phrase + '</div>';
+  revelation = { t0: performance.now(), fig, ban, voile, r, son: false, banner: false, fondu: false };
+}
+function revUpdate(now) {
+  if (!revelation) return;
+  const v = revelation, t = (now - v.t0) / 1000, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  if (t >= 0.3 && v.voile.style.opacity !== '0') v.voile.style.opacity = '0';         // fondu depuis le noir
+  let d = 7;                                                                           // petit au centre
+  if (t >= 1.6 && t < 1.85) { const k = (t - 1.6) / 0.25; d = 7 - (1 - Math.pow(1 - k, 3)) * (7 - 3.2); }  // élan soudain
+  else if (t >= 1.85) d = 3.2;
+  v.fig.position.set(0, 0, -d);
+  revCam.aspect = camera.aspect; revCam.updateProjectionMatrix();
+  if (t >= 1.85 && !v.son) { v.son = true; if (!jouerSon('revelation', 0.9)) sonRevelation(v.r.son); flashEcran('rgba(255,255,255,.3)'); }
+  if (t >= 1.85 && !v.banner) { v.banner = true; v.ban.classList.add('on'); }
+  if (t >= 4.6 && !v.fondu) { v.fondu = true; v.ban.classList.remove('on'); v.voile.style.opacity = '1'; }
+  if (t >= 5.5) { v.voile.style.opacity = '0'; revelation = null; revScene = null; revCam = null; document.body.classList.remove('rev-actif'); const st = $('stage3d'); if (st) { st.classList.remove('entree'); void st.offsetWidth; st.classList.add('entree'); } if (AC && soundOn) tone(110, 1.4, 'sine', 0.25); flashEcran('rgba(255,240,210,.14)'); }  // le jeu revient en fondu
+}
+
+let ventNoeud = null;
+function startVent() {
+  if (!AC || ventNoeud) return;
+  const v = new Audio('sons/vent.mp3'); v.loop = true; v.volume = Math.min(1, 0.25 * VOLUME_EFFETS());
+  ventNoeud = v; if (soundOn) v.play().catch(() => {}); return;
+  const len = AC.sampleRate * 2, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  let b = 0;
+  for (let i = 0; i < len; i++) { b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 3; }   // bruit brun doux
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 340;
+  const g = AC.createGain(); g.gain.value = 0.05;
+  const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 0.025;
+  lfo.connect(lg).connect(g.gain);
+  src.connect(f).connect(g).connect(master); src.start(); lfo.start();
+  ventNoeud = src;
+}
+// Poussière qui flotte dans la lumière autour du joueur
+let poussiere = null;
+function initPoussiere() {
+  const n = 180, pos = new Float32Array(n * 3), vit = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    pos[i * 3] = (Math.random() - .5) * 14; pos[i * 3 + 1] = Math.random() * 3.2; pos[i * 3 + 2] = (Math.random() - .5) * 14;
+    vit[i * 3] = (Math.random() - .5) * 0.05; vit[i * 3 + 1] = (Math.random() - .5) * 0.02; vit[i * 3 + 2] = (Math.random() - .5) * 0.05;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  poussiere = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffe2b0, size: 0.035, transparent: true, opacity: 0.45, depthWrite: false }));
+  poussiere.userData = { pos, vit };
+  scene.add(poussiere);
+}
+function animerPoussiere(dt) {
+  if (!poussiere) return;
+  const { pos, vit } = poussiere.userData;
+  for (let i = 0; i < pos.length; i += 3) {
+    pos[i] += vit[i] * dt * 20; pos[i + 1] += vit[i + 1] * dt * 20 + Math.sin(performance.now() / 1200 + i) * 0.0008; pos[i + 2] += vit[i + 2] * dt * 20;
+    for (let k = 0; k < 3; k++) { const lim = k === 1 ? 3.2 : 7; if (pos[i + k] > lim) pos[i + k] -= 2 * lim; if (pos[i + k] < -lim && k !== 1) pos[i + k] += 2 * lim; }
+    if (pos[i + 1] < 0) pos[i + 1] += 3.2;
+  }
+  poussiere.geometry.attributes.position.needsUpdate = true;
+  poussiere.position.set(myPos.x, 0, myPos.y);
+}
+// ═════════ SONS DE FICHIER (dossier sons/) ═════════
+// Si le fichier est là, on le joue ; sinon le son généré par le code reste en secours.
+const VOLUME_EFFETS = () => (LANCEUR && LANCEUR.effets != null ? LANCEUR.effets : 0.7);
+function jouerSon(nom, vol = 0.7, taux = 1) {
+  if (!soundOn) return false;
+  const a = new Audio('sons/' + nom + '.mp3');
+  a.volume = Math.max(0, Math.min(1, vol * VOLUME_EFFETS()));
+  a.playbackRate = taux;
+  a.play().catch(() => {});
+  return true;
+}
+const SON_GENERE = { pistol: sfx.pistol, knife: sfx.knife, thud: sfx.thud, signal: sfx.signal, victory: sfx.victory, defeat: sfx.defeat, porte: sfx.porte, clic: sfx.clic };
+sfx.pistol = v => { if (!jouerSon(v >= 0.6 ? 'tir' : 'tir_lointain', 0.9)) SON_GENERE.pistol(v); };
+sfx.knife = () => { if (!jouerSon('couteau', 0.9)) SON_GENERE.knife(); };
+sfx.thud = () => { if (!jouerSon('corps', 0.8)) SON_GENERE.thud(); };
+sfx.signal = () => { if (!jouerSon('coupure', 0.7)) SON_GENERE.signal(); };
+sfx.victory = () => { if (!jouerSon('victoire', 0.7)) SON_GENERE.victory(); };
+sfx.defeat = () => { if (!jouerSon('defaite', 0.7)) SON_GENERE.defeat(); };
+sfx.porte = () => { if (!jouerSon('porte_ouvre', 0.8)) SON_GENERE.porte(); };
+sfx.clic = () => { if (!jouerSon('clic', 0.4)) SON_GENERE.clic(); };
+
 function init3D() {
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, (QUAL ? QUAL.pixel : 2) * SET.echelle));
@@ -1026,6 +1432,9 @@ function init3D() {
   lamp.shadow.camera.near = 0.1;
   lamp.shadow.camera.far = 12;
   scene.add(lamp);
+  scene.add(camera);                 // la caméra doit être dans la scène pour que l'arme en première personne s'affiche
+  vm = buildViewmodel();
+  camera.add(vm.root);
   resize3D();
   addEventListener('resize', resize3D);
 }
@@ -1834,6 +2243,8 @@ function syncActors() {
       a = { root, tx: p.pos.x, tz: p.pos.y, alive: true, skin: p.skin, anim: 'repos', animT0: 0 };
       actors.set(p.id, a);
     }
+    // orientation : le personnage regarde dans la direction où le joueur tourne la caméra
+    if (p.alive && !a.recul && Number.isFinite(p.yaw)) a.root.rotation.y = Math.PI + p.yaw;
     // recul : un joueur tué juste après un tir est projeté à l'opposé du tireur
     if (a.alive && !p.alive && dernierTir && performance.now() - dernierTir.t < 1500) {
       const dx = p.pos.x - dernierTir.x, dz = p.pos.y - dernierTir.y, l = Math.hypot(dx, dz) || 1;
@@ -2023,10 +2434,24 @@ async function toggleCorps() {
 let dernierePoussee = 0;
 let rayonXJusqu = 0, rayonXActif = false;
 // Coupure de courant : même instant pour tous (calculé depuis l'heure de début de partie)
-let partieDebut = null, coupureEtat = false, dernierTir = null;
-const COUPURE_CYCLE = 150000, COUPURE_DUREE = 6000, COUPURE_DEBUT = 60000;
+let partieDebut = null, coupureEtat = false, dernierTir = null, nextTonnerre = 0, lastPas = 0;
+// mode Live : rôle et objets cachés ; visibles au début (15 s) et 3 s quand on appuie sur Révéler
+const LIVE = new URLSearchParams(location.search).get('live') === '1';
+const LIVE_DEBUT_MS = 15000;
+let revelerJusqu = 0;
+function roleVisible() {
+  if (!LIVE) return true;
+  const n = Date.now();
+  return (partieDebut && n - partieDebut < LIVE_DEBUT_MS) || n < revelerJusqu;
+}
+function reveler() {
+  revelerJusqu = Date.now() + 3000;
+  updateHud(); updateSac();
+  setTimeout(() => { updateHud(); updateSac(); }, 3100);
+}
+const COUPURE_CYCLE = 55000, COUPURE_DUREE = 7000, COUPURE_DEBUT = 25000;   // coupures plus fréquentes
 // Lustre qui tombe dans le hall : une fois toutes les 4 min, à la même seconde pour tous (visuel seulement)
-const LUSTRE_CYCLE = 240000, LUSTRE_HEURE = 120000, LUSTRE_CHUTE = 1.2;
+const LUSTRE_CYCLE = 90000, LUSTRE_HEURE = 40000, LUSTRE_CHUTE = 1.2;   // lustre plus souvent
 let lustreMesh = null, lustreFait = -1;
 function makeLustre() {
   const g = new THREE.Group();
@@ -2054,7 +2479,7 @@ function lustreFrame(now) {
   lustreMesh.position.set(mapInfo.w / 2, 4.2 - 3.9 * k * k, mapInfo.h / 2);
   if (tt >= LUSTRE_CHUTE && lustreFait !== cycleN) {
     lustreFait = cycleN;
-    if (soundOn) sfx.death();
+    if (!jouerSon('lustre', 0.9)) { if (soundOn) sfx.death(); }
     flashEcran('rgba(255,200,120,.25)');
     banner('Un lustre s\'effondre dans le hall !');
   }
@@ -2078,6 +2503,8 @@ async function crocheter() {
   if (!r) return;
   if (!r.ok) return banner(r.message || 'Impossible.');
   crochetPorte = proche.id; crochetJusqu = performance.now() + 20000;
+  jouerSon('serrure', 0.8);
+  setTimeout(() => sfx.porte(), 450);
   banner('Porte crochetée : ouverte pendant 20 secondes.');
 }
 function pousserCorps(dx, dz) {
@@ -2092,6 +2519,124 @@ function pousserCorps(dx, dz) {
     return;
   }
 }
+
+$('hbTirBtn').onclick = () => { if (roomCode && me && !over) act('shoot'); };
+$('hbCouteauBtn').onclick = () => { if (roomCode && me && !over) act('knife'); };
+$('hbEtrangleBtn').onclick = () => { if (roomCode && me && !over) act('strangle'); };
+$('hbSacBtn').onclick = () => { if (roomCode && me && !over) toggleSac(); };
+// ═════════ ROUE D'ACTIONS (bas à droite) ═════════
+// Clic droit : la flèche glisse sur le cercle jusqu'à l'élément suivant. Clic gauche : utilise l'élément choisi.
+const ROUE = { idx: 0, ang: 180, anim: null };
+const ROUE_ANGLES = [170, 212, 254, 296];           // quart haut-gauche, ronds bien espacés
+const ROUE_C = 110, ROUE_R_SAT = 84, ROUE_R_FLECHE = 54;
+const OBJET4_INFO = { cle: ['🗝️', 'Clé de cabine'], corps: ['📦', 'Prendre / poser un corps'], donner: ['🤝', 'Donner une balle'] };
+function roueObjet4() { const o = localStorage.getItem('fr_objet4'); return OBJET4_INFO[o] ? o : 'cle'; }
+function roueInfo(i) {
+  if (i === 0) return (me && me.role === 'killer' && me.mode !== 'dernier') ? ['🪢', 'Étrangler'] : ['🔫', 'Pistolet'];
+  if (i === 1) return ['🔪', 'Couteau'];
+  if (i === 2) return ['🤚', 'Étrangler à la main'];
+  return OBJET4_INFO[roueObjet4()];
+}
+function roueRafraichir() {
+  document.querySelectorAll('#roue .sat').forEach(el => {
+    const i = +el.dataset.i, [ico] = roueInfo(i);
+    el.querySelector('.ico').textContent = ico;
+    const a = ROUE_ANGLES[i] * Math.PI / 180;
+    el.style.left = (ROUE_C + ROUE_R_SAT * Math.cos(a)) + 'px';
+    el.style.top = (ROUE_C + ROUE_R_SAT * Math.sin(a)) + 'px';
+    el.classList.toggle('on', i === ROUE.idx);
+  });
+  $('roueNom').textContent = roueInfo(ROUE.idx)[1];
+}
+function roueMettreFleche(deg) {
+  const a = deg * Math.PI / 180;
+  const cx = ROUE_C + ROUE_R_FLECHE * Math.cos(a), cy = ROUE_C + ROUE_R_FLECHE * Math.sin(a);
+  $('roueFleche').style.transform = 'translate(' + (cx - 11) + 'px,' + (cy - 11) + 'px) rotate(' + deg + 'deg)';
+}
+function roueEffets(i) {
+  const roue = $('roue'), a = ROUE_ANGLES[i] * Math.PI / 180;
+  const sx = ROUE_C + ROUE_R_SAT * Math.cos(a), sy = ROUE_C + ROUE_R_SAT * Math.sin(a);
+  const sat = roue.querySelector('.sat[data-i="' + i + '"]');
+  // le petit rond rebondit
+  sat.animate([{ transform:'scale(1)' }, { transform:'scale(1.4)' }, { transform:'scale(.9)' }, { transform:'scale(1)' }], { duration:420, easing:'ease-out' });
+  // étincelles qui partent du rond
+  for (let k = 0; k < 14; k++) {
+    const d = document.createElement('span'); d.className = 'etin';
+    d.style.left = sx + 'px'; d.style.top = sy + 'px';
+    roue.appendChild(d);
+    const th = Math.random() * Math.PI * 2, r = 22 + Math.random() * 30;
+    d.animate([{ transform:'translate(0,0) scale(1)', opacity:1 }, { transform:'translate(' + Math.cos(th) * r + 'px,' + Math.sin(th) * r + 'px) scale(0)', opacity:0 }], { duration:500 + Math.random() * 200, easing:'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => d.remove();
+  }
+  // anneau qui s'élargit autour du moyeu
+  $('roueRing').animate([{ transform:'scale(1)', opacity:.9 }, { transform:'scale(1.35)', opacity:0 }], { duration:520, easing:'ease-out' });
+  // la flèche s'illumine
+  $('roueFleche').animate([{ filter:'drop-shadow(0 0 2px #ffd27a)' }, { filter:'drop-shadow(0 0 16px #fff3c4)' }, { filter:'drop-shadow(0 0 6px #ffd27a)' }], { duration:480 });
+  if (!jouerSon('roue', 0.5)) { if (AC && soundOn) { tone(620 + i * 140, 0.14, 'triangle', 0.1); sfx.clic(); } }
+}
+// la flèche glisse de son angle actuel vers la cible, avec un léger dépassement
+function roueGlisser(cible) {
+  const de = ROUE.ang, vers = ROUE_ANGLES[cible], t0 = performance.now(), duree = 420;
+  if (ROUE.anim) cancelAnimationFrame(ROUE.anim);
+  const pas = now => {
+    const k = Math.min(1, (now - t0) / duree);
+    const e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);   // easeOutBack léger
+    ROUE.ang = de + (vers - de) * e;
+    roueMettreFleche(ROUE.ang);
+    if (k < 1) ROUE.anim = requestAnimationFrame(pas);
+    else { ROUE.ang = vers; roueMettreFleche(vers); ROUE.anim = null; }
+  };
+  ROUE.anim = requestAnimationFrame(pas);
+}
+function roueSelect(i) {
+  if (i === ROUE.idx && ROUE.anim === null && ROUE.ang === ROUE_ANGLES[i]) return;
+  ROUE.idx = i;
+  roueRafraichir();
+  roueGlisser(i);
+  roueEffets(i);
+}
+function roueSuivant() { roueSelect((ROUE.idx + 1) % 4); }
+function roueAgir(i) {
+  if (!roomCode || !me || over) return;
+  if (i === 0) act(actionPrincipale());
+  else if (i === 1) act('knife');
+  else if (i === 2) act('strangle');
+  else {
+    const o = roueObjet4();
+    if (o === 'cle') crocheter();
+    else if (o === 'corps') toggleCorps();
+    else act('give');
+  }
+}
+document.querySelectorAll('#roue .sat').forEach(el => el.addEventListener('click', () => {
+  const i = +el.dataset.i;
+  if (i === ROUE.idx) roueAgir(i); else roueSelect(i);
+}));
+addEventListener('contextmenu', e => { if (roomCode) e.preventDefault(); });
+// Boutons : petit clic et onde qui part du doigt
+addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (soundOn && AC) sfx.clic();
+  const r = b.getBoundingClientRect(), o = document.createElement('span');
+  o.className = 'onde';
+  o.style.left = (e.clientX - r.left) + 'px'; o.style.top = (e.clientY - r.top) + 'px';
+  b.appendChild(o);
+  o.animate([{ transform:'translate(-50%,-50%) scale(0)', opacity:.55 }, { transform:'translate(-50%,-50%) scale(9)', opacity:0 }], { duration:520, easing:'ease-out' }).onfinish = () => o.remove();
+});
+addEventListener('mousedown', e => {
+  if (e.button === 2 && roomCode && me) { e.preventDefault(); roueSuivant(); }
+});
+roueRafraichir(); roueMettreFleche(ROUE.ang);
+
+// ═════════ MODE DISCRET (F11) : plein écran et tout caché, pour le live ═════════
+function basculerDiscret() {
+  const on = !document.body.classList.contains('cache');
+  document.body.classList.toggle('cache', on);
+  if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+}
+addEventListener('keydown', e => { if (e.key === 'F11') { e.preventDefault(); basculerDiscret(); } }, true);
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('cache'); });
 
 addEventListener('keydown', e => {
   if (ecoute) {   // on attend la nouvelle touche
@@ -2109,6 +2654,10 @@ addEventListener('keydown', e => {
   if (k === 'm') { audioInit(); setSound(!soundOn); return; }
   if (!roomCode || !me || over) return;
   if (MOVE_KEYS.has(k)) { keys.add(k); e.preventDefault(); return; }
+  if (k === '1') { e.preventDefault(); act('shoot'); return; }
+  if (k === '2') { act('knife'); return; }
+  if (k === '3' && !e.repeat) { act('strangle'); return; }
+  if (k === '4') { toggleSac(); return; }
   if (k === BINDS.etrangle && !e.repeat) act('strangle');
   if (k === BINDS.couteau) act('knife');
   if (k === BINDS.tirer) { e.preventDefault(); act('shoot'); }
@@ -2140,7 +2689,7 @@ addEventListener('mousemove', e => {
 });
 addEventListener('mousedown', e => {
   if (!renderer || e.button !== 0 || document.pointerLockElement !== renderer.domElement) return;
-  act(actionPrincipale());
+  roueAgir(ROUE.idx);
 });
 
 // Visée : la cible doit être devant soi, dans un cône
@@ -2167,9 +2716,11 @@ async function act(kind) {
   let body = null;
   if (kind === 'strangle' || kind === 'knife') {
     const tg = aimTarget(MELEE, 1.0); if (!tg) return banner('Personne à portée devant toi.');
+    if (kind === 'knife') { vmCouteau(); sangA(tg.pos.x, tg.pos.y); }
     body = { kind, target: tg.id };
   } else if (kind === 'shoot') {
     const tg = aimTarget(GUN, 0.3); if (!tg) return banner('Personne dans ta ligne de mire.');
+    vmTir(tg);
     body = { kind, target: tg.id };
   } else if (kind === 'give') {
     const tg = aimTarget(MELEE, 1.0); if (!tg) return banner('Personne à portée.');
@@ -2204,7 +2755,15 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (!renderer || !me || !$('game').classList.contains('active')) return;
   const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
+  vmUpdate(now, dt);
+  gouttesUpdate(dt);
+  if (revelationEnAttente && me && me.role && renderer) { revelationEnAttente = false; lancerRevelation(); }
+  revUpdate(now);
 
+  if (AC && !ventNoeud && roomCode) startVent();
+  if (ventNoeud) { if (soundOn && ventNoeud.paused) ventNoeud.play().catch(() => {}); if (!soundOn && !ventNoeud.paused) ventNoeud.pause(); }
+  if (scene && !poussiere) initPoussiere();
+  animerPoussiere(dt);
   let ix = 0, iz = 0; // ix : droite, iz : avant (négatif)
   if (keys.has('w') || keys.has('z') || keys.has('arrowup')) iz -= 1;
   if (keys.has('s') || keys.has('arrowdown')) iz += 1;
@@ -2216,11 +2775,12 @@ function frame(now) {
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const dx = ((-iz) * fx + ix * rx) / len, dz = ((-iz) * fz + ix * rz) / len;
     const step = WALK * dt * (porteCorps() ? 0.6 : 1);
+    if (now - lastPas > (porteCorps() ? 620 : 430)) { lastPas = now; if (soundOn && me && me.alive) sfx.pas(); }
     if (!blockedAt(myPos.x + dx * step, myPos.y)) myPos.x += dx * step;
     if (!blockedAt(myPos.x, myPos.y + dz * step)) myPos.y += dz * step;
     pousserCorps(dx, dz);
     if (roomCode && now - lastSent > 200) {
-      api('move', { code: roomCode, x: myPos.x, y: myPos.y }).then(r => {
+      api('move', { code: roomCode, x: myPos.x, y: myPos.y, yaw: yaw }).then(r => {
         if (r && r.picked) {
           const noms = { gilet: 'Gilet pare-balles', chargeur: 'Chargeur (+2 balles)', trousse: 'Trousse de premiers secours (+1 balle)', jumelles: 'Jumelles (5 s à travers les murs)', fausse_cle: 'Fausse clé (touche X sur une porte)' };
           if (soundOn) sfx.pickup();
@@ -2259,8 +2819,16 @@ function frame(now) {
     const chute = !a.alive && now / 1000 - a.animT0 < 1.6;
     a.root.visible = a.alive || !me.alive || chute;
   }
+  if (roomCode && me && !over && $('game').classList.contains('active')) {
+    if (!nextTonnerre) nextTonnerre = now + 12000 + Math.random() * 10000;
+    if (now > nextTonnerre) {
+      nextTonnerre = now + 22000 + Math.random() * 26000;
+      if (!jouerSon('tonnerre', 0.8)) { if (soundOn && AC) noiseHit(1.8, 1.1, 'lowpass', 380); }
+      flashEcran('rgba(200,210,255,.13)');
+    }
+  }
   const coupure = coupureActive(Date.now());
-  if (coupure !== coupureEtat) { coupureEtat = coupure; if (coupure && soundOn) sfx.signal(); if (coupure) banner('Coupure de courant…'); }
+  if (coupure !== coupureEtat) { coupureEtat = coupure; if (coupure && soundOn) sfx.signal(); if (coupure) { banner('Coupure de courant…'); flashEcran('rgba(0,0,0,.7)'); } }
   lustreFrame(Date.now());
   const gainLampe = coupure ? 0.03 : 1;
   if (lamp) lamp.intensity = 1.1 * gainLampe;
@@ -2303,7 +2871,7 @@ function frame(now) {
   if (strangleStart && now - lastBattement > 900) { lastBattement = now; if (soundOn) sfx.heartbeat(0.8); }
 
   noises.length = 0;
-  renderer.render(scene, camera);
+  if (revelation && revScene) renderer.render(revScene, revCam); else renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
 
